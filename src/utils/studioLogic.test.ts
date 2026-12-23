@@ -195,7 +195,7 @@ test('getPageTransitionDirection and getVisualSlideDirection handle LTR and RTL 
   assert.equal(getPageTransitionDirection('home', 'about'), 'forward');
   assert.equal(getPageTransitionDirection('projects', 'contact'), 'forward');
   assert.equal(getPageTransitionDirection('contact', 'about'), 'backward');
-  assert.equal(getPageTransitionDirection('awards', 'home'), 'backward');
+  assert.equal(getPageTransitionDirection('services', 'home'), 'backward');
   assert.equal(getVisualSlideDirection('forward', false), 'forward');
   assert.equal(getVisualSlideDirection('forward', true), 'backward');
   assert.equal(getVisualSlideDirection('backward', true), 'forward');
@@ -220,6 +220,7 @@ test('getPageFromPath and getPathFromPage map SPA routes cleanly for Vercel rewr
   assert.equal(getPageFromPath('/about'), 'about');
   assert.equal(getPageFromPath('/projects/'), 'projects');
   assert.equal(getPageFromPath('/CONTACT'), 'contact');
+  assert.equal(getPageFromPath('/awards'), 'home');
   assert.equal(getPageFromPath('/unknown-route'), 'home');
 
   assert.equal(getPathFromPage('home'), '/');

@@ -143,7 +143,6 @@ const PAGE_SEQUENCE: PageId[] = [
   'projects',
   'systems',
   'services',
-  'awards',
   'contact',
 ];
 

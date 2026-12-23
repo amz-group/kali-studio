@@ -159,6 +159,24 @@ export interface StudioCopy {
     switchToLight: string;
     switchToDark: string;
   };
+  pwa: {
+    installBtn: string;
+    installShort: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    nativeCta: string;
+    iosTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    androidTitle: string;
+    androidStep1: string;
+    androidStep2: string;
+    desktopTitle: string;
+    desktopStep1: string;
+    desktopStep2: string;
+    closeBtn: string;
+    offlineBadge: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Lang, StudioCopy> = {
@@ -170,7 +188,6 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       projects: 'Projects',
       systems: 'Systems',
       services: 'Services',
-      awards: 'Awards',
       contact: 'Contact',
     },
     brandName: 'Kali Studio',
@@ -312,7 +329,7 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
     bannerStats: [
       { value: '48+', label: 'Projects Shipped' },
       { value: '14', label: 'Core Systems' },
-      { value: '12', label: 'Industry Awards' },
+      { value: '30+', label: 'Global Clients' },
       { value: '99.9%', label: 'Average Uptime' },
     ],
     cta: {
@@ -373,6 +390,24 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       switchToLight: 'Switch to light mode',
       switchToDark: 'Switch to dark mode',
     },
+    pwa: {
+      installBtn: 'Install App',
+      installShort: 'App',
+      modalTitle: 'Install Kali Studio App',
+      modalSubtitle: 'Add Kali Studio to your home screen or desktop for instant full-screen access and offline support on any device.',
+      nativeCta: 'Install Now',
+      iosTitle: 'iPhone & iPad (Safari)',
+      iosStep1: 'Tap the Share icon at the bottom of Safari.',
+      iosStep2: 'Scroll down and tap "Add to Home Screen", then tap Add.',
+      androidTitle: 'Android (Chrome)',
+      androidStep1: 'Tap the browser menu (⋮) in the top corner.',
+      androidStep2: 'Tap "Install app" or "Add to Home screen".',
+      desktopTitle: 'Windows & Mac (Chrome / Edge)',
+      desktopStep1: 'Click the Install icon inside the browser address bar.',
+      desktopStep2: 'Confirm "Install" to launch Kali Studio as a standalone desktop app.',
+      closeBtn: 'Got it',
+      offlineBadge: 'Offline Mode — Viewing cached Kali Studio content',
+    },
   },
   ku: {
     dir: 'rtl',
@@ -382,7 +417,6 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       projects: 'پڕۆژەکان',
       systems: 'سیستەمەکان',
       services: 'خزمەتگوزاری',
-      awards: 'خەڵاتەکان',
       contact: 'پەیوەندی',
     },
     brandName: 'Kali Studio',
@@ -524,7 +558,7 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
     bannerStats: [
       { value: '48+', label: 'پڕۆژەی سەرکەوتوو' },
       { value: '14', label: 'سیستەمی سەرەکی' },
-      { value: '12', label: 'خەڵاتی تەکنەلۆژی' },
+      { value: '30+', label: 'کڕیاری جیهانی' },
       { value: '99.9%', label: 'بەردەوامی کارکردن' },
     ],
     cta: {
@@ -585,6 +619,24 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       switchToLight: 'گۆڕین بۆ مۆدی ڕووناک',
       switchToDark: 'گۆڕین بۆ مۆدی تاریک',
     },
+    pwa: {
+      installBtn: 'داگرتنی ئەپ',
+      installShort: 'ئەپ',
+      modalTitle: 'داگرتنی ئەپی Kali Studio',
+      modalSubtitle: 'ئەپی Kali Studio بخەرە سەر شاشەی مۆبایل یان کۆمپیوتەرەکەت بۆ کردنەوەی خێرا و کارکردن لەسەر هەموو ئامێرەکان.',
+      nativeCta: 'ئێستا دایبەزێنە',
+      iosTitle: 'ئایفۆن و ئایپاد (Safari)',
+      iosStep1: 'پەنجە بنێ بە دوگمەی Share لە خوارەوەی Safari.',
+      iosStep2: 'بچۆ خوارەوە و "Add to Home Screen" هەڵبژێرە پاشان Add دابگرە.',
+      androidTitle: 'ئەندرۆید (Chrome)',
+      androidStep1: 'پەنجە بنێ بە لیستی سێ خاڵەکە (⋮) لە گۆشەی سەرەوە.',
+      androidStep2: 'بژاردەی "Install app" یان "Add to Home screen" هەڵبژێرە.',
+      desktopTitle: 'ویندۆز و ماک (Chrome / Edge)',
+      desktopStep1: 'کرتە لەسەر ئایکۆنی Install بکە لە ناو شریتی ناونیشانی وێبگەڕەکە.',
+      desktopStep2: 'کرتە لەسەر "Install" بکە تا وەک ئەپێکی سەربەخۆ بکرێتەوە.',
+      closeBtn: 'تێگەیشتم',
+      offlineBadge: 'دۆخی بێ ئینتەرنێت — پیشاندانی ناوەڕۆکی پاشەکەوتکراو',
+    },
   },
   ar: {
     dir: 'rtl',
@@ -594,7 +646,6 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       projects: 'المشاريع',
       systems: 'الأنظمة',
       services: 'الخدمات',
-      awards: 'الجوائز',
       contact: 'تواصل معنا',
     },
     brandName: 'Kali Studio',
@@ -736,7 +787,7 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
     bannerStats: [
       { value: '48+', label: 'مشروع مطلق' },
       { value: '14', label: 'نظام أساسي' },
-      { value: '12', label: 'جائزة تقنية' },
+      { value: '30+', label: 'عميل حول العالم' },
       { value: '99.9%', label: 'متوسط الاستقرار' },
     ],
     cta: {
@@ -796,6 +847,24 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       selectLanguage: 'اختر اللغة',
       switchToLight: 'التبديل إلى الوضع الفاتح',
       switchToDark: 'التبديل إلى الوضع الداكن',
+    },
+    pwa: {
+      installBtn: 'تثبيت التطبيق',
+      installShort: 'تطبيق',
+      modalTitle: 'تثبيت تطبيق Kali Studio',
+      modalSubtitle: 'أضف Kali Studio إلى شاشتك الرئيسية أو سطح المكتب للوصول السريع بملء الشاشة والعمل دون إنترنت على جميع الأجهزة.',
+      nativeCta: 'تثبيت الآن',
+      iosTitle: 'آيفون وآيباد (Safari)',
+      iosStep1: 'اضغط على زر المشاركة (Share) في أسفل متصفح Safari.',
+      iosStep2: 'مرر للأسفل واختر "إضافة إلى الشاشة الرئيسية" ثم اضغط إضافة.',
+      androidTitle: 'أندرويد (Chrome)',
+      androidStep1: 'اضغط على قائمة المتصفح (⋮) في الزاوية العلوية.',
+      androidStep2: 'اختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية".',
+      desktopTitle: 'ويندوز وماك (Chrome / Edge)',
+      desktopStep1: 'انقر على أيقونة التثبيت داخل شريط العنوان في المتصفح.',
+      desktopStep2: 'أكد التثبيت لتشغيل Kali Studio كتطبيق مستقل على جهازك.',
+      closeBtn: 'حسناً',
+      offlineBadge: 'الوضع دون إنترنت — يتم عرض المحتوى المحفوظ',
     },
   },
 };

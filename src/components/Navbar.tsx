@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Award,
   Briefcase,
   FolderKanban,
   Globe,
@@ -16,6 +15,7 @@ import {
 import type { Lang, PageId, Theme } from '../types/studio';
 import type { StudioCopy } from '../data/translations';
 import { KALI_LOGO_SRC } from '../data/studioData';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface NavbarProps {
   activePage: PageId;
@@ -33,12 +33,11 @@ const NAV_ORDER: PageId[] = [
   'projects',
   'systems',
   'services',
-  'awards',
   'contact',
 ];
 
 const MOBILE_PRIMARY_PAGES: PageId[] = ['home', 'about', 'projects', 'contact'];
-const MOBILE_MORE_PAGES: PageId[] = ['systems', 'services', 'awards'];
+const MOBILE_MORE_PAGES: PageId[] = ['systems', 'services'];
 
 const LANG_OPTIONS: Array<{ code: Lang; short: string; native: string }> = [
   { code: 'en', short: 'EN', native: 'English' },
@@ -58,8 +57,6 @@ function NavPageIcon({ page, className }: { page: PageId; className?: string }) 
       return <Layers className={className} />;
     case 'services':
       return <Briefcase className={className} />;
-    case 'awards':
-      return <Award className={className} />;
     case 'contact':
       return <Mail className={className} />;
   }
@@ -166,8 +163,9 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Zone 3: Language switcher + Theme toggle */}
+          {/* Zone 3: Install App button + Language switcher + Theme toggle */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <PWAInstallButton copy={copy} />
             <div className="relative" ref={langMenuRef}>
               <button
                 type="button"
@@ -236,12 +234,12 @@ export function Navbar({
         className="lg:hidden fixed bottom-0 inset-x-0 z-50 px-3 pb-[max(0.7rem,env(safe-area-inset-bottom))] pt-2 pointer-events-none"
       >
         <div className="max-w-2xl mx-auto pointer-events-auto relative">
-          {/* Mobile Expandable More Tray (Systems, Services, Awards) */}
+          {/* Mobile Expandable More Tray (Systems, Services) */}
           {moreOpen && (
             <div
               role="menu"
               aria-label="More pages"
-              className="animate-panel-in sm:hidden mb-2.5 rounded-2xl bg-white/96 dark:bg-[#0E0A08]/96 border border-[#3D2414]/14 dark:border-[#B37E56]/22 backdrop-blur-xl shadow-[0_16px_44px_rgba(0,0,0,0.32)] dark:shadow-[0_20px_54px_rgba(0,0,0,0.82)] p-2 grid grid-cols-3 gap-1.5"
+              className="animate-panel-in sm:hidden mb-2.5 rounded-2xl bg-white/96 dark:bg-[#0E0A08]/96 border border-[#3D2414]/14 dark:border-[#B37E56]/22 backdrop-blur-xl shadow-[0_16px_44px_rgba(0,0,0,0.32)] dark:shadow-[0_20px_54px_rgba(0,0,0,0.82)] p-2 grid grid-cols-2 gap-1.5"
             >
               {MOBILE_MORE_PAGES.map((page) => {
                 const isActive = activePage === page;
@@ -271,8 +269,8 @@ export function Navbar({
             aria-label="Bottom Navigation"
             className="rounded-2xl bg-white/94 dark:bg-[#0C0806]/95 border border-[#3D2414]/14 dark:border-[#B37E56]/20 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.22)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.82)] p-1.5"
           >
-            {/* Tablet Dock (sm to lg): All 7 pages side-by-side */}
-            <div className="hidden sm:grid sm:grid-cols-7 gap-1">
+            {/* Tablet Dock (sm to lg): All 6 pages side-by-side */}
+            <div className="hidden sm:grid sm:grid-cols-6 gap-1">
               {NAV_ORDER.map((page) => {
                 const isActive = activePage === page;
                 return (

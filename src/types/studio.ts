@@ -4,7 +4,6 @@ export type PageId =
   | 'projects'
   | 'systems'
   | 'services'
-  | 'awards'
   | 'contact';
 
 export type Lang = 'en' | 'ku' | 'ar';

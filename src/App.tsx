@@ -17,15 +17,13 @@ import { Footer } from './components/Footer';
 import { FloatingContact } from './components/FloatingContact';
 import { SplashScreen } from './components/SplashScreen';
 import { EspressoCursorGlow } from './components/EspressoCursorGlow';
+import { OfflineIndicator } from './components/PWAInstallButton';
 
 const SystemsSection = lazy(() =>
   import('./components/SystemsSection').then((m) => ({ default: m.SystemsSection }))
 );
 const ServicesSection = lazy(() =>
   import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
-);
-const AwardsSection = lazy(() =>
-  import('./components/AwardsSection').then((m) => ({ default: m.AwardsSection }))
 );
 const AboutSection = lazy(() =>
   import('./components/AboutSection').then((m) => ({ default: m.AboutSection }))
@@ -97,6 +95,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.style.colorScheme = theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#180B04' : '#FCFBF9');
+    }
     try {
       window.localStorage.setItem(STORAGE_THEME_KEY, theme);
     } catch {
@@ -317,12 +319,6 @@ export default function App() {
                     handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
                   }
                 />
-                <AwardsSection
-                  mode="home"
-                  lang={lang}
-                  copy={copy}
-                  onViewAll={() => handleNavigate('awards')}
-                />
                 <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
               </>
             )}
@@ -374,13 +370,6 @@ export default function App() {
               </>
             )}
 
-            {activePage === 'awards' && (
-              <>
-                <AwardsSection mode="full" lang={lang} copy={copy} />
-                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
-
             {activePage === 'contact' && (
               <ContactSection lang={lang} copy={copy} prefilledTopic={prefilledTopic} />
             )}
@@ -390,6 +379,7 @@ export default function App() {
 
       <Footer copy={copy} onNavigate={handleNavigate} />
       <FloatingContact copy={copy} onNavigate={handleNavigate} />
+      <OfflineIndicator copy={copy} />
     </div>
   );
 }

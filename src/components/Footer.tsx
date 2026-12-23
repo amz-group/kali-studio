@@ -14,7 +14,6 @@ const FOOTER_PAGES: PageId[] = [
   'projects',
   'systems',
   'services',
-  'awards',
   'contact',
 ];
 
