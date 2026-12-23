@@ -71,24 +71,28 @@ export function SplashScreen({ brandName, subtitle, onReveal }: SplashScreenProp
         className="pointer-events-none absolute w-[420px] h-[420px] rounded-full espresso-ambient-glow-1 animate-sp-breathe"
       />
 
-      {/* Emblem with Dual Expanding Pulse Rings matching Darya Digital Splash */}
+      {/* Emblem with Dual Expanding Pulse Rings + 3D Pop-Out Cutout Squirrel */}
       <div className="relative flex items-center justify-center">
         <span
           aria-hidden="true"
-          className="absolute w-24 h-24 rounded-full border border-[#8C5633]/45 dark:border-[#B37E56]/55 animate-sp-pulse"
+          className="absolute w-28 h-28 rounded-full border border-[#8C5633]/45 dark:border-[#B37E56]/55 animate-sp-pulse"
         />
         <span
           aria-hidden="true"
-          className="absolute w-24 h-24 rounded-full border border-[#754426]/35 dark:border-[#754426]/50 animate-sp-pulse-delay"
+          className="absolute w-28 h-28 rounded-full border border-[#754426]/35 dark:border-[#754426]/50 animate-sp-pulse-delay"
         />
 
-        <div className="relative z-10 w-24 h-24 rounded-full bg-[#FAF3E8] border-2 border-[#8C5633]/65 dark:border-[#C4936E]/75 shadow-[0_18px_42px_rgba(117,68,38,0.28)] dark:shadow-[0_18px_48px_rgba(117,68,38,0.48)] flex items-center justify-center p-2.5 animate-sp-pop">
+        <div className="relative z-10 w-28 h-28 flex items-center justify-center animate-sp-pop">
+          <span
+            aria-hidden="true"
+            className="hero-3d-espresso-disc absolute inset-2.5 rounded-full"
+          />
           <img
             src={KALI_LOGO_SRC}
             alt="Kali Studio"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-contain"
+            className="relative z-10 w-[108px] h-[108px] -mt-2 object-contain drop-shadow-[0_16px_22px_rgba(10,4,2,0.58)]"
           />
         </div>
       </div>

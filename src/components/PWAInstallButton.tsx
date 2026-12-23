@@ -71,17 +71,15 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
                 <X className="w-4 h-4" />
               </button>
 
-              {/* Golden-Rimmed Kali Studio App Icon Preview */}
+              {/* Transparent-Background Golden Kali Studio App Icon */}
               <div className="flex items-center gap-4 pe-8">
-                <div className="w-16 h-16 rounded-2xl bg-[#180B04] p-1 border border-[#C4936E]/45 shadow-[0_12px_28px_rgba(117,68,38,0.42)] shrink-0 overflow-hidden">
-                  <img
-                    src={KALI_APP_LOGO_SRC}
-                    alt="Kali Studio App Icon"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain rounded-xl"
-                  />
-                </div>
+                <img
+                  src={KALI_APP_LOGO_SRC}
+                  alt="Kali Studio App Icon"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-16 h-16 object-contain shrink-0 drop-shadow-[0_10px_22px_rgba(117,68,38,0.45)]"
+                />
                 <div>
                   <h3
                     id="pwa-install-title"

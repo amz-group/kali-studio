@@ -28,12 +28,13 @@ export function Footer({ copy, onNavigate }: FooterProps) {
             onClick={() => onNavigate('home')}
             className="group flex items-center gap-3 cursor-pointer shrink-0 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
           >
-            <span className="w-9 h-9 rounded-full bg-[#FAF3E8] border border-[#8C5633]/45 overflow-hidden flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105">
+            <span className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 shrink-0">
               <img
                 src={KALI_LOGO_SRC}
                 alt="Kali Studio"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 object-contain"
+                className="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(117,68,38,0.38)]"
               />
             </span>
             <span dir="ltr" className="text-lg font-bold text-[#1E130C] dark:text-[#FBF4EC]">

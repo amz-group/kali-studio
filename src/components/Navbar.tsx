@@ -122,12 +122,13 @@ export function Navbar({
             className="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9744F] rounded-xl cursor-pointer transition-transform duration-200 active:scale-95"
             aria-label="Kali Studio Home"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF3E8] border border-[#8C5633]/45 shadow-[0_4px_16px_rgba(117,68,38,0.22)] dark:shadow-[0_0_20px_rgba(117,68,38,0.35)] overflow-hidden flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <span className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
               <img
                 src={KALI_LOGO_SRC}
                 alt="Kali Studio Mascot"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+                className="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(140,86,51,0.38)] dark:drop-shadow-[0_6px_14px_rgba(169,116,79,0.45)]"
               />
             </span>
             <span

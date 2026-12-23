@@ -19,7 +19,7 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png'],
         manifest: {
           id: '/',
-          name: 'Kali Studio — Technology & Software Studio',
+          name: 'Kali Studio',
           short_name: 'Kali Studio',
           description:
             'Kali Studio — Technology & Software Engineering Studio crafting custom platforms, enterprise systems, cloud infrastructure, and digital products.',
@@ -41,12 +41,6 @@ export default defineConfig(() => {
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
-            },
-            {
-              src: '/pwa-maskable-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
             },
           ],
         },

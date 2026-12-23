@@ -254,15 +254,13 @@ export default function App() {
           />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="page-curtain-emblem flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/95 dark:bg-[#0E0906]/95 border border-[#8C5633]/35 dark:border-[#C4936E]/40 shadow-[0_18px_46px_rgba(42,20,9,0.35)] dark:shadow-[0_18px_50px_rgba(0,0,0,0.85)]">
-              <span className="w-7 h-7 rounded-full bg-[#FAF3E8] border border-[#8C5633]/40 overflow-hidden flex items-center justify-center shrink-0">
-                <img
-                  src={KALI_LOGO_SRC}
-                  alt=""
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-6 h-6 object-contain"
-                />
-              </span>
+              <img
+                src={KALI_LOGO_SRC}
+                alt=""
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-9 h-9 object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(117,68,38,0.45)]"
+              />
               <span className="text-sm font-bold tracking-tight text-[#2B150A] dark:text-[#F6E8DA]">
                 {copy.nav[navHighlightPage]}
               </span>
