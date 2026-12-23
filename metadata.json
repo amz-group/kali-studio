@@ -1,0 +1,6 @@
+{
+  "name": "Kali Studio",
+  "description": "Kali Studio — Technology & Software Engineering Studio crafting custom platforms, enterprise systems, cloud infrastructure, and digital products.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
