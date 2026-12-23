@@ -31,7 +31,8 @@ export function Footer({ copy, onNavigate }: FooterProps) {
             <span className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 shrink-0">
               <img
                 src={KALI_LOGO_SRC}
-                alt="Kali Studio"
+                alt=""
+                aria-hidden="true"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(117,68,38,0.38)]"
@@ -69,7 +70,7 @@ export function Footer({ copy, onNavigate }: FooterProps) {
               <Mail className="w-4 h-4" />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/krdgroup"
               target="_blank"
               rel="noreferrer"
               aria-label="Kali Studio GitHub"
@@ -78,7 +79,7 @@ export function Footer({ copy, onNavigate }: FooterProps) {
               <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/company/kalistudio"
               target="_blank"
               rel="noreferrer"
               aria-label="Kali Studio LinkedIn"

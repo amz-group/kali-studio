@@ -135,14 +135,14 @@ export function FloatingContact({ copy }: FloatingContactProps) {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-24 lg:bottom-5 start-4 sm:start-5 z-40 flex flex-col items-center gap-3"
+      className="fixed bottom-24 lg:bottom-5 start-4 sm:start-5 z-40 flex flex-col items-center gap-3 pointer-events-none"
     >
       {/* Vertical Stack of Circular Social Media Orbs animating one-by-one from bottom to top */}
       <div
         role="group"
         aria-label={copy.floating.label}
         aria-hidden={!open}
-        className="flex flex-col-reverse items-center gap-3"
+        className="flex flex-col-reverse items-center gap-3 pointer-events-none"
       >
         {FLOATING_SOCIAL_ORBS.map((orb, idx) => {
           const delayClass = open ? OPEN_DELAY_CLASSES[idx] : CLOSE_DELAY_CLASSES[idx];
@@ -174,7 +174,7 @@ export function FloatingContact({ copy }: FloatingContactProps) {
       </div>
 
       {/* Main Circular Trigger / Close Button */}
-      <div className="relative flex items-center justify-center">
+      <div className="relative flex items-center justify-center pointer-events-auto">
         {!open && (
           <span
             aria-hidden="true"

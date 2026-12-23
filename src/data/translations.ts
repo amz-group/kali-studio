@@ -46,6 +46,8 @@ export interface StudioCopy {
     challengeLabel: string;
     solutionLabel: string;
     stackLabel: string;
+    saveShortlist: string;
+    removeShortlist: string;
   };
   systems: {
     headingStart: string;
@@ -136,6 +138,21 @@ export interface StudioCopy {
     hoursCardLabel: string;
     studioLocation: string;
     workingHours: string;
+    socialTitle: string;
+    socialSubtitle: string;
+    openChannel: string;
+    topicBannerLabel: string;
+    whatsappQuickBtn: string;
+    emailQuickBtn: string;
+    clearTopicLabel: string;
+    socialDescriptions: {
+      whatsapp: string;
+      telegram: string;
+      instagram: string;
+      tiktok: string;
+      linkedin: string;
+      github: string;
+    };
     validation: {
       name: string;
       email: string;
@@ -243,6 +260,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       challengeLabel: 'The Challenge',
       solutionLabel: 'Architecture & Solution',
       stackLabel: 'Technology Stack',
+      saveShortlist: 'Save to shortlist',
+      removeShortlist: 'Remove from shortlist',
     },
     systems: {
       headingStart: 'Production',
@@ -367,6 +386,21 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       hoursCardLabel: 'Hours',
       studioLocation: 'Erbil & Sulaymaniyah · Remote Worldwide',
       workingHours: 'Sat – Thu · 09:00 – 18:00 (GMT+3)',
+      socialTitle: 'Social Media & Messaging',
+      socialSubtitle: 'Connect with Kali Studio directly on your favorite platform for fast replies, demos, and project updates.',
+      openChannel: 'Open',
+      topicBannerLabel: 'Selected Inquiry',
+      whatsappQuickBtn: 'Chat on WhatsApp',
+      emailQuickBtn: 'Send Email',
+      clearTopicLabel: 'Dismiss',
+      socialDescriptions: {
+        whatsapp: 'Fastest direct response for projects & demos',
+        telegram: 'Direct messaging, files & technical specs',
+        instagram: 'Latest launches, visuals & studio highlights',
+        tiktok: 'Short tech clips, UI motion & behind the scenes',
+        linkedin: 'Enterprise partnerships & company updates',
+        github: 'Open-source tools & engineering repositories',
+      },
       validation: {
         name: 'Please enter your full name (at least 2 characters).',
         email: 'Please enter a valid work or personal email address.',
@@ -472,6 +506,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       challengeLabel: 'ئاستەنگی سەرەکی',
       solutionLabel: 'چارەسەر و تەلارسازی',
       stackLabel: 'تەکنەلۆژیا بەکارهاتووەکان',
+      saveShortlist: 'هەڵگرتن لە لیستی هەڵبژێردراو',
+      removeShortlist: 'لابردن لە لیستی هەڵبژێردراو',
     },
     systems: {
       headingStart: 'سیستەمە',
@@ -596,6 +632,21 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       hoursCardLabel: 'کاتەکانی کارکردن',
       studioLocation: 'هەولێر و سلێمانی · خزمەتگوزاری جیهانی',
       workingHours: 'شەممە – پێنجشەممە · ٠٩:٠٠ – ١٨:٠٠',
+      socialTitle: 'سۆشیال میدیا و پەیوەندی ڕاستەوخۆ',
+      socialSubtitle: 'بە شێوەی ڕاستەوخۆ لە ڕێگەی سۆشیال میدیاوە پەیوەندی بە Kali Studio بکە بۆ وەڵامی خێرا و دەستپێکردنی پڕۆژە.',
+      openChannel: 'کردنەوە',
+      topicBannerLabel: 'بابەتی هەڵبژێردراو',
+      whatsappQuickBtn: 'نامە لە واتساپ',
+      emailQuickBtn: 'ناردنی ئیمەیڵ',
+      clearTopicLabel: 'داخستن',
+      socialDescriptions: {
+        whatsapp: 'خێراترین وەڵامدانەوە بۆ پڕۆژە و دیمۆی سیستەم',
+        telegram: 'نامەناردن، فایل و وردەکاری تەکنیکی',
+        instagram: 'نوێترین کارەکان و دیزاینەکانی ستۆدیۆ',
+        tiktok: 'ڤیدیۆی تەکنەلۆژیا و پشتی پەردەی کارەکانمان',
+        linkedin: 'هاوبەشی کۆمپانیاکان و هەواڵی فەرمی',
+        github: 'پڕۆژە سەرچاوە کراوەکان و کۆدی ئەندازیاری',
+      },
       validation: {
         name: 'تکایە ناوی تەواوت بنووسە (بەلایەنی کەم ٢ پیت).',
         email: 'تکایە ناونیشانی ئیمەیڵێکی دروست بنووسە.',
@@ -701,6 +752,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       challengeLabel: 'التحدي',
       solutionLabel: 'الحل والمعمارية',
       stackLabel: 'التقنيات المستخدمة',
+      saveShortlist: 'حفظ في القائمة',
+      removeShortlist: 'إزالة من القائمة',
     },
     systems: {
       headingStart: 'أنظمة',
@@ -825,6 +878,21 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       hoursCardLabel: 'ساعات العمل',
       studioLocation: 'أربيل والسليمانية · نعمل عالمياً',
       workingHours: 'السبت – الخميس · 09:00 – 18:00',
+      socialTitle: 'منصات التواصل الاجتماعي',
+      socialSubtitle: 'تواصل مع Kali Studio مباشرة عبر منصتك المفضلة للحصول على رد سريع وعروض الأنظمة.',
+      openChannel: 'فتح',
+      topicBannerLabel: 'الاستفسار المحدد',
+      whatsappQuickBtn: 'تواصل عبر واتساب',
+      emailQuickBtn: 'إرسال بريد',
+      clearTopicLabel: 'إغلاق',
+      socialDescriptions: {
+        whatsapp: 'أسرع رد مباشر للمشاريع وعروض الأنظمة',
+        telegram: 'مراسلة مباشرة وإرسال الملفات والمواصفات',
+        instagram: 'أحدث الإطلاقات والأعمال البصرية للاستوديو',
+        tiktok: 'مقاطع تقنية قصيرة وكواليس التصميم والبرمجة',
+        linkedin: 'الشراكات المؤسسية وتحديثات الشركة',
+        github: 'الأدوات مفتوحة المصدر والمستودعات الهندسية',
+      },
       validation: {
         name: 'يرجى إدخال اسمك الكامل (حرفين على الأقل).',
         email: 'يرجى إدخال بريد إلكتروني صحيح.',

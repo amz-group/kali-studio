@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildMailtoInquiryUrl,
+  buildWhatsAppInquiryUrl,
   filterAwards,
   filterProjects,
   filterSystems,
@@ -15,6 +17,7 @@ import {
   toggleFavoriteId,
   validateContactForm,
 } from './studioLogic';
+import { SOCIAL_MEDIA_APPS } from '../data/studioData';
 import {
   getLocalizedAwards,
   getLocalizedProjects,
@@ -228,6 +231,25 @@ test('getPageFromPath and getPathFromPage map SPA routes cleanly for Vercel rewr
   assert.equal(getPathFromPage('projects'), '/projects');
   assert.equal(getPathFromPage('contact'), '/contact');
 });
+
+test('buildWhatsAppInquiryUrl and buildMailtoInquiryUrl encode topics cleanly and exclude Facebook from social cards', () => {
+  assert.equal(buildWhatsAppInquiryUrl('+964 750 412 8890'), 'https://wa.me/9647504128890');
+  const waWithTopic = buildWhatsAppInquiryUrl('9647504128890', 'System Demo: Kali Core ERP');
+  assert.ok(waWithTopic.startsWith('https://wa.me/9647504128890?text='));
+  assert.ok(decodeURIComponent(waWithTopic).includes('System Demo: Kali Core ERP'));
+
+  assert.equal(buildMailtoInquiryUrl('hello@kalistudio.tech'), 'mailto:hello@kalistudio.tech');
+  const mailWithTopic = buildMailtoInquiryUrl('hello@kalistudio.tech', 'Custom Software');
+  assert.ok(mailWithTopic.startsWith('mailto:hello@kalistudio.tech?subject='));
+  assert.ok(decodeURIComponent(mailWithTopic).includes('Custom Software'));
+
+  assert.equal(SOCIAL_MEDIA_APPS.length, 6);
+  assert.equal(
+    SOCIAL_MEDIA_APPS.some((item) => (item.id as string) === 'facebook'),
+    false
+  );
+});
+
 
 
 

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Lang, PageId, Theme } from './types/studio';
 import { TRANSLATIONS } from './data/translations';
 import { KALI_LOGO_SRC } from './data/studioData';
@@ -74,8 +74,6 @@ export default function App() {
   });
 
   const [prefilledTopic, setPrefilledTopic] = useState<string>('');
-  const [splashRevealed, setSplashRevealed] = useState<boolean>(false);
-  const handleSplashReveal = useCallback(() => setSplashRevealed(true), []);
 
   const exitTimerRef = useRef<number | null>(null);
   const enterTimerRef = useRef<number | null>(null);
@@ -109,12 +107,16 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dir = copy.dir;
     document.documentElement.lang = lang;
+    document.title =
+      activePage === 'home'
+        ? `${copy.brandName} — ${copy.brandSubtitle}`
+        : `${copy.nav[activePage]} — ${copy.brandName}`;
     try {
       window.localStorage.setItem(STORAGE_LANG_KEY, lang);
     } catch {
       // ignore storage errors
     }
-  }, [copy.dir, lang]);
+  }, [copy.dir, copy.brandName, copy.brandSubtitle, copy.nav, lang, activePage]);
 
   useEffect(() => {
     try {
@@ -272,7 +274,6 @@ export default function App() {
       <SplashScreen
         brandName={copy.brandName}
         subtitle={copy.brandSubtitle}
-        onReveal={handleSplashReveal}
       />
       <Navbar
         activePage={navHighlightPage}
@@ -285,23 +286,20 @@ export default function App() {
       />
 
       <main className="flex-1 overflow-x-clip">
-        <div
-          key={activePage === 'home' && !splashRevealed ? 'home-intro' : activePage}
-          className={stageAnimationClass}
-        >
-          <Suspense fallback={<div className="min-h-[60vh]" />}>
-            {activePage === 'home' && (
-              <>
-                <HeroSection copy={copy} onNavigate={handleNavigate} />
-                <ProjectsSection
-                  mode="home"
-                  lang={lang}
-                  copy={copy}
-                  favorites={favorites}
-                  onToggleFavorite={handleToggleFavorite}
-                  onViewAll={() => handleNavigate('projects')}
-                  onRequestProject={handleInquire}
-                />
+        <div key={activePage} className={stageAnimationClass}>
+          {activePage === 'home' && (
+            <>
+              <HeroSection copy={copy} onNavigate={handleNavigate} />
+              <ProjectsSection
+                mode="home"
+                lang={lang}
+                copy={copy}
+                favorites={favorites}
+                onToggleFavorite={handleToggleFavorite}
+                onViewAll={() => handleNavigate('projects')}
+                onRequestProject={handleInquire}
+              />
+              <Suspense fallback={null}>
                 <ServicesSection
                   mode="home"
                   lang={lang}
@@ -318,60 +316,69 @@ export default function App() {
                   }
                 />
                 <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
+              </Suspense>
+            </>
+          )}
 
-            {activePage === 'about' && (
-              <>
-                <AboutSection lang={lang} copy={copy} onNavigate={handleNavigate} />
+          {activePage === 'about' && (
+            <Suspense fallback={<div className="min-h-[70vh]" />}>
+              <AboutSection lang={lang} copy={copy} onNavigate={handleNavigate} />
+              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+            </Suspense>
+          )}
+
+          {activePage === 'projects' && (
+            <>
+              <ProjectsSection
+                mode="full"
+                lang={lang}
+                copy={copy}
+                favorites={favorites}
+                onToggleFavorite={handleToggleFavorite}
+                onRequestProject={handleInquire}
+              />
+              <Suspense fallback={null}>
                 <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
+              </Suspense>
+            </>
+          )}
 
-            {activePage === 'projects' && (
-              <>
-                <ProjectsSection
-                  mode="full"
-                  lang={lang}
-                  copy={copy}
-                  favorites={favorites}
-                  onToggleFavorite={handleToggleFavorite}
-                  onRequestProject={handleInquire}
-                />
-                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
+          {activePage === 'systems' && (
+            <Suspense fallback={<div className="min-h-[70vh]" />}>
+              <SystemsSection
+                mode="full"
+                lang={lang}
+                copy={copy}
+                onRequestDemo={(sysName) =>
+                  handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
+                }
+              />
+              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+            </Suspense>
+          )}
 
-            {activePage === 'systems' && (
-              <>
-                <SystemsSection
-                  mode="full"
-                  lang={lang}
-                  copy={copy}
-                  onRequestDemo={(sysName) =>
-                    handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
-                  }
-                />
-                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
+          {activePage === 'services' && (
+            <Suspense fallback={<div className="min-h-[70vh]" />}>
+              <ServicesSection
+                mode="full"
+                lang={lang}
+                copy={copy}
+                onInquireService={handleInquire}
+              />
+              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+            </Suspense>
+          )}
 
-            {activePage === 'services' && (
-              <>
-                <ServicesSection
-                  mode="full"
-                  lang={lang}
-                  copy={copy}
-                  onInquireService={handleInquire}
-                />
-                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-              </>
-            )}
-
-            {activePage === 'contact' && (
-              <ContactSection lang={lang} copy={copy} prefilledTopic={prefilledTopic} />
-            )}
-          </Suspense>
+          {activePage === 'contact' && (
+            <Suspense fallback={<div className="min-h-[70vh]" />}>
+              <ContactSection
+                lang={lang}
+                copy={copy}
+                prefilledTopic={prefilledTopic}
+                onClearTopic={() => setPrefilledTopic('')}
+              />
+            </Suspense>
+          )}
         </div>
       </main>
 

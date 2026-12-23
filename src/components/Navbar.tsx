@@ -239,7 +239,7 @@ export function Navbar({
           {moreOpen && (
             <div
               role="menu"
-              aria-label="More pages"
+              aria-label={copy.floating.moreLabel}
               className="animate-panel-in sm:hidden mb-2.5 rounded-2xl bg-white/96 dark:bg-[#0E0A08]/96 border border-[#3D2414]/14 dark:border-[#B37E56]/22 backdrop-blur-xl shadow-[0_16px_44px_rgba(0,0,0,0.32)] dark:shadow-[0_20px_54px_rgba(0,0,0,0.82)] p-2 grid grid-cols-2 gap-1.5"
             >
               {MOBILE_MORE_PAGES.map((page) => {

@@ -7,7 +7,7 @@ export const MOHAMMED_PHOTO_SRC = '/assets/opt/mohammed.webp';
 export const ANAS_PHOTO_SRC = '/assets/opt/anas.webp';
 
 export interface SocialAppItem {
-  id: 'whatsapp' | 'telegram' | 'instagram' | 'facebook' | 'tiktok' | 'linkedin' | 'github';
+  id: 'whatsapp' | 'telegram' | 'instagram' | 'tiktok' | 'linkedin' | 'github';
   name: string;
   handle: string;
   href: string;
@@ -31,12 +31,6 @@ export const SOCIAL_MEDIA_APPS: SocialAppItem[] = [
     name: 'Instagram',
     handle: '@kalistudio.tech',
     href: 'https://instagram.com/kalistudio.tech',
-  },
-  {
-    id: 'facebook',
-    name: 'Facebook',
-    handle: 'Kali Studio',
-    href: 'https://facebook.com/kalistudio.tech',
   },
   {
     id: 'tiktok',

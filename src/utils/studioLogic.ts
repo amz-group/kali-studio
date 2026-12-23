@@ -178,3 +178,20 @@ export function getPageFromPath(pathname: string): PageId {
 export function getPathFromPage(page: PageId): string {
   return page === 'home' ? '/' : `/${page}`;
 }
+
+export function buildWhatsAppInquiryUrl(phoneDigits: string, topic?: string): string {
+  const cleanPhone = phoneDigits.replace(/\D/g, '');
+  const base = `https://wa.me/${cleanPhone}`;
+  const trimmedTopic = topic?.trim();
+  if (!trimmedTopic) return base;
+  const text = `Hello Kali Studio, I would like to discuss: ${trimmedTopic}`;
+  return `${base}?text=${encodeURIComponent(text)}`;
+}
+
+export function buildMailtoInquiryUrl(email: string, topic?: string): string {
+  const base = `mailto:${email.trim()}`;
+  const trimmedTopic = topic?.trim();
+  if (!trimmedTopic) return base;
+  return `${base}?subject=${encodeURIComponent(`Kali Studio Inquiry — ${trimmedTopic}`)}`;
+}
+

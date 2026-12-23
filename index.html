@@ -29,6 +29,24 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('kali_studio_theme');
+          var isDark = t !== 'light';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var l = localStorage.getItem('kali_studio_lang');
+          if (l === 'ku' || l === 'ar') {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = l;
+          } else {
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#FCFBF9] text-[#1B100A] dark:bg-[#040404] dark:text-[#FBF4EC] antialiased selection:bg-[#754426]/20 selection:text-[#1B100A] dark:selection:bg-[#B37E56]/30 dark:selection:text-[#FBF4EC]">
     <div id="root"></div>

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   Bookmark,
@@ -43,6 +44,20 @@ export function ProjectsSection({
   const localizedProjects = getLocalizedProjects(lang);
   const selectedProject: ProjectItem | null =
     localizedProjects.find((p) => p.id === selectedProjectId) ?? null;
+
+  useEffect(() => {
+    if (!selectedProjectId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedProjectId(null);
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [selectedProjectId]);
 
   const categories: Array<{ id: ProjectCategory; label: string }> = [
     { id: 'all', label: copy.projects.allCategories },
@@ -231,8 +246,8 @@ export function ProjectsSection({
                         onClick={() => onToggleFavorite(project.id)}
                         aria-label={
                           isSaved
-                            ? `Remove ${project.title} from shortlist`
-                            : `Save ${project.title} to shortlist`
+                            ? `${copy.projects.removeShortlist}: ${project.title}`
+                            : `${copy.projects.saveShortlist}: ${project.title}`
                         }
                         aria-pressed={isSaved}
                         className={`absolute top-4 end-4 z-20 w-9 h-9 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer ${
@@ -324,19 +339,21 @@ export function ProjectsSection({
         )}
       </div>
 
-      {/* Case Study Detail Modal — Crisp Light & Dark Surfaces */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
-          onClick={() => setSelectedProjectId(null)}
-        >
+      {/* Case Study Detail Modal — Portaled above fixed header/dock without full-screen GPU blur */}
+      {selectedProject &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="animate-panel-in relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0E0A08] border border-[#3D2414]/15 dark:border-[#B37E56]/22 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/78"
+            onClick={() => setSelectedProjectId(null)}
           >
+            <div
+              className="animate-panel-in relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0E0A08] border border-[#3D2414]/15 dark:border-[#B37E56]/22 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
             {/* Modal Header Media */}
             <div className="relative h-60 sm:h-72 bg-[#140C07] overflow-hidden">
               {selectedProject.image && !imgErrors[selectedProject.id] ? (
@@ -464,9 +481,10 @@ export function ProjectsSection({
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

@@ -559,22 +559,13 @@ html.dark .espresso-card-interactive:hover {
   }
 }
 
-/* Marquee Animation */
+/* Marquee Animation (track container is explicitly dir="ltr" so 0 -> -50% loops seamlessly in EN, KU & AR) */
 @keyframes marquee-ltr {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-rtl {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -582,10 +573,7 @@ html.dark .espresso-card-interactive:hover {
   display: flex;
   width: max-content;
   animation: marquee-ltr 36s linear infinite;
-}
-
-[dir="rtl"] .animate-marquee {
-  animation: marquee-rtl 36s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
