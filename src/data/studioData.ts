@@ -1,6 +1,7 @@
 import type { AwardItem, ProjectItem, ServiceItem, SystemItem } from '../types/studio';
 
 export const KALI_LOGO_SRC = '/assets/opt/kali-logo.webp';
+export const KALI_MASCOT_3D_SRC = '/assets/opt/kali-mascot-cutout.webp';
 export const MOHAMMED_PHOTO_SRC = '/assets/opt/mohammed.webp';
 export const ANAS_PHOTO_SRC = '/assets/opt/anas.webp';
 

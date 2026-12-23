@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BrainCircuit,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import type { PageId } from '../types/studio';
 import type { StudioCopy } from '../data/translations';
-import { KALI_LOGO_SRC, TECH_STACK_MARQUEE } from '../data/studioData';
+import { KALI_MASCOT_3D_SRC, TECH_STACK_MARQUEE } from '../data/studioData';
 import { AnimatedStat, SplitHeadingLine } from './MotionPrimitives';
 
 interface HeroSectionProps {
@@ -61,6 +61,66 @@ export function HeroSection({ copy, onNavigate }: HeroSectionProps) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  /* Interactive 60fps 3D tilt on desktop hover without React re-renders */
+  const sceneRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const stage = stageRef.current;
+    if (!scene || !stage) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReduced || !hasFinePointer) return;
+
+    let targetRx = 2;
+    let targetRy = -4;
+    let currentRx = 2;
+    let currentRy = -4;
+    let rafId = 0;
+
+    const animate = () => {
+      currentRx += (targetRx - currentRx) * 0.12;
+      currentRy += (targetRy - currentRy) * 0.12;
+      stage.style.transform = `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+
+      if (Math.abs(targetRx - currentRx) > 0.04 || Math.abs(targetRy - currentRy) > 0.04) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(animate);
+    };
+
+    const handleMove = (event: PointerEvent) => {
+      const rect = scene.getBoundingClientRect();
+      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      targetRy = nx * 11;
+      targetRx = -ny * 9;
+      schedule();
+    };
+
+    const handleLeave = () => {
+      targetRx = 2;
+      targetRy = -4;
+      schedule();
+    };
+
+    scene.addEventListener('pointermove', handleMove, { passive: true });
+    scene.addEventListener('pointerleave', handleLeave, { passive: true });
+
+    return () => {
+      scene.removeEventListener('pointermove', handleMove);
+      scene.removeEventListener('pointerleave', handleLeave);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <>
@@ -151,87 +211,119 @@ export function HeroSection({ copy, onNavigate }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* End Column: Glowing Deep Espresso Orbiter + Kali Studio Mascot + 4 Floating Tech Nodes */}
-          <div className="lg:col-span-6 flex items-center justify-center py-4 lg:py-0">
-            <div className="relative w-[290px] h-[290px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
-              {/* Outer Dashed Orbital Ring */}
+          {/* End Column: Interactive 3D Cutout Mascot Showcase (Zero Background, Popping Out of Glowing Espresso Sphere) */}
+          <div className="lg:col-span-6 flex items-center justify-center py-6 lg:py-0">
+            <div
+              ref={sceneRef}
+              className="hero-3d-scene relative w-[310px] h-[310px] sm:w-[465px] sm:h-[465px] flex items-center justify-center select-none"
+            >
               <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-dashed border-[#8C5633]/30 dark:border-[#B37E56]/25 animate-orbit-ring"
-              />
-              {/* Middle Dashed Orbital Ring */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-6 sm:inset-9 rounded-full border border-dashed border-[#8C5633]/40 dark:border-[#B37E56]/34 animate-orbit-ring-reverse"
-              />
-
-              {/* Subtle Expanding Halo Ring */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-11 sm:inset-16 rounded-full border-2 border-[#8C5633]/35 dark:border-[#B37E56]/42 animate-halo-ring"
-              />
-
-              {/* Deep Roasted Espresso Halo Circle */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-11 sm:inset-16 rounded-full bg-gradient-to-br from-[#A9744F] via-[#6B3B1E] to-[#3B1E0F] dark:from-[#854E2D] dark:via-[#4B2613] dark:to-[#1A0C05] shadow-[0_18px_60px_rgba(117,68,38,0.28)] dark:shadow-[0_0_90px_rgba(117,68,38,0.45)] opacity-95"
-              />
-
-              {/* Centered Kali Studio Mascot Medallion */}
-              <div className="relative z-10 w-[178px] h-[178px] sm:w-[272px] sm:h-[272px] rounded-full bg-[#FAF3E8] border-4 border-[#C4936E]/75 dark:border-[#B37E56]/70 shadow-[0_18px_40px_rgba(61,36,20,0.24)] dark:shadow-[0_24px_54px_rgba(0,0,0,0.72)] overflow-hidden flex items-center justify-center p-3 transition-transform duration-500 hover:scale-[1.05]">
-                <img
-                  src={KALI_LOGO_SRC}
-                  alt="Kali Studio Mascot Emblem"
-                  decoding="async"
-                  fetchPriority="high"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain scale-105"
-                />
-              </div>
-
-              {/* 4 Floating Orbital Tech Icons — crisp glass in Light Mode, obsidian-espresso in Dark Mode */}
-              <div
-                title={copy.hero.orbitLabels[0]}
-                className="animate-float-1 absolute top-6 start-3 sm:top-10 sm:start-6 z-20 w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-white/95 dark:bg-gradient-to-br dark:from-[#20120B] dark:to-[#0A0604] border border-[#8C5633]/25 dark:border-[#B37E56]/38 shadow-[0_12px_28px_rgba(61,36,20,0.14)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center text-[#6B3B1E] dark:text-[#D4A784]"
+                ref={stageRef}
+                className="hero-3d-stage relative w-full h-full flex items-center justify-center"
               >
-                <BrainCircuit className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-
-              <div
-                title={copy.hero.orbitLabels[1]}
-                className="animate-float-2 absolute top-12 end-1 sm:top-16 sm:end-4 z-20 w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-gradient-to-br from-[#754426] to-[#3B1E0F] border border-[#D4A784]/40 shadow-[0_12px_28px_rgba(117,68,38,0.32)] dark:shadow-[0_12px_28px_rgba(117,68,38,0.45)] flex flex-col items-center justify-center text-white"
-              >
-                <Cloud className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-
-              <div
-                title={copy.hero.orbitLabels[2]}
-                className="animate-float-3 absolute bottom-18 start-0 sm:bottom-24 sm:start-3 z-20 w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-[#FAF3E8] dark:bg-gradient-to-br dark:from-[#522B16] dark:to-[#231008] border border-[#8C5633]/28 dark:border-[#C4936E]/35 shadow-[0_12px_28px_rgba(61,36,20,0.14)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center text-[#5C2F16] dark:text-[#F3DFCE]"
-              >
-                <Code2 className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-
-              <div
-                title={copy.hero.orbitLabels[3]}
-                className="animate-float-4 absolute bottom-8 end-3 sm:bottom-12 sm:end-8 z-20 w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-white/95 dark:bg-gradient-to-br dark:from-[#180E09] dark:to-[#070403] border border-[#8C5633]/25 dark:border-[#8C5633]/48 shadow-[0_12px_28px_rgba(61,36,20,0.14)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center text-[#6B3B1E] dark:text-[#C4936E]"
-              >
-                <Cpu className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-
-              {/* Frosted Studio Identity Card at Bottom-Start of Circle */}
-              <div className="espresso-card-interactive absolute bottom-1 start-3 sm:bottom-4 sm:start-10 z-30 rounded-2xl bg-white/95 dark:bg-[#0E0A08]/95 border border-[#3D2414]/14 dark:border-[#B37E56]/22 shadow-[0_14px_34px_rgba(61,36,20,0.14)] dark:shadow-[0_16px_38px_rgba(0,0,0,0.6)] backdrop-blur-md px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl espresso-btn-gradient flex items-center justify-center text-white font-bold text-sm shrink-0">
-                  K
+                {/* Outer Dashed Orbital Ring + Glowing Crema Dots */}
+                <div
+                  aria-hidden="true"
+                  className="hero-3d-ring-layer absolute inset-1 sm:inset-2 rounded-full border border-dashed border-[#8C5633]/35 dark:border-[#C4936E]/26 animate-orbit-ring"
+                >
+                  <span className="absolute top-[16%] start-[7%] w-2 h-2 rounded-full bg-[#F3D8BF] shadow-[0_0_12px_rgba(243,216,191,0.9)]" />
+                  <span className="absolute bottom-[20%] end-[5%] w-1.5 h-1.5 rounded-full bg-[#D9A77F] shadow-[0_0_10px_rgba(217,167,127,0.85)]" />
                 </div>
-                <div>
+
+                {/* Middle Dashed Orbital Ring + Glowing Crema Dot */}
+                <div
+                  aria-hidden="true"
+                  className="hero-3d-ring-layer absolute inset-7 sm:inset-10 rounded-full border border-dashed border-[#8C5633]/42 dark:border-[#C4936E]/34 animate-orbit-ring-reverse"
+                >
+                  <span className="absolute top-[42%] end-[-4px] w-2 h-2 rounded-full bg-[#FAF0E6] shadow-[0_0_12px_rgba(250,240,230,0.9)]" />
+                  <span className="absolute bottom-[18%] start-[6%] w-1.5 h-1.5 rounded-full bg-[#E5BB97] shadow-[0_0_10px_rgba(229,187,151,0.85)]" />
+                </div>
+
+                {/* Expanding Atmospheric Pulse Ring */}
+                <div
+                  aria-hidden="true"
+                  className="hero-3d-ring-layer absolute inset-10 sm:inset-[56px] rounded-full border border-[#A9744F]/42 dark:border-[#C4936E]/40 animate-halo-ring"
+                />
+
+                {/* 3D Lit Deep Roasted Espresso Sphere Backdrop */}
+                <div
+                  aria-hidden="true"
+                  className="hero-3d-espresso-disc absolute inset-10 sm:inset-[56px] rounded-full overflow-hidden"
+                >
+                  {/* Delicate Concentric Inner Studio Rings matching reference */}
+                  <div className="absolute inset-5 sm:inset-7 rounded-full border border-white/12" />
+                  <div className="absolute inset-11 sm:inset-14 rounded-full border border-white/8" />
+                  {/* Top-left studio rim sheen */}
+                  <div className="absolute -top-10 -start-10 w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-radial from-white/30 via-[#F3D8BF]/12 to-transparent" />
+                </div>
+
+                {/* Transparent-Background 3D Cutout Squirrel Mascot Popping Out Beyond the Sphere */}
+                <div className="hero-3d-mascot-wrap relative z-20 -mt-7 sm:-mt-11 w-[238px] h-[246px] sm:w-[356px] sm:h-[370px] flex items-center justify-center pointer-events-none">
+                  <img
+                    src={KALI_MASCOT_3D_SRC}
+                    alt="Kali Studio 3D Mascot"
+                    decoding="async"
+                    fetchPriority="high"
+                    draggable={false}
+                    referrerPolicy="no-referrer"
+                    className="hero-3d-mascot-img w-full h-full object-contain"
+                  />
+                </div>
+
+                {/* 4 Floating Tilted 3D Tech Nodes at the 4 Orbit Corners */}
+                <div className="hero-3d-badge-1 absolute top-7 start-3 sm:top-11 sm:start-6 z-30">
                   <div
-                    dir="ltr"
-                    className="text-xs sm:text-sm font-bold text-[#1B100A] dark:text-[#FBF4EC] leading-tight"
+                    title={copy.hero.orbitLabels[0]}
+                    className="animate-float-1 hero-3d-tile-bevel w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-gradient-to-br from-[#2B180E] via-[#1B0E08] to-[#0D0603] border border-[#D4A784]/35 flex items-center justify-center text-[#F3D8BF] transition-transform duration-300 hover:scale-110"
                   >
-                    {copy.brandName}
+                    <BrainCircuit className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <div className="text-[11px] sm:text-xs text-[#634A3B] dark:text-[#AE9D8F] leading-tight mt-0.5">
-                    {copy.brandSubtitle}
+                </div>
+
+                <div className="hero-3d-badge-2 absolute top-14 end-1 sm:top-18 sm:end-4 z-30">
+                  <div
+                    title={copy.hero.orbitLabels[1]}
+                    className="animate-float-2 hero-3d-tile-bevel w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-gradient-to-br from-[#C4895C] via-[#8F532E] to-[#4A2512] border border-[#F5DEC8]/45 flex items-center justify-center text-white transition-transform duration-300 hover:scale-110"
+                  >
+                    <Cloud className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                </div>
+
+                <div className="hero-3d-badge-3 absolute bottom-20 start-0 sm:bottom-28 sm:start-3 z-30">
+                  <div
+                    title={copy.hero.orbitLabels[2]}
+                    className="animate-float-3 hero-3d-tile-bevel w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-gradient-to-br from-[#6B3B1E] via-[#462310] to-[#1F0E06] border border-[#D9A77F]/40 flex items-center justify-center text-[#FAF0E6] transition-transform duration-300 hover:scale-110"
+                  >
+                    <Code2 className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                </div>
+
+                <div className="hero-3d-badge-4 absolute bottom-7 end-3 sm:bottom-11 sm:end-7 z-30">
+                  <div
+                    title={copy.hero.orbitLabels[3]}
+                    className="animate-float-4 hero-3d-tile-bevel w-12 h-12 sm:w-15 sm:h-15 rounded-2xl bg-gradient-to-br from-[#A66B41] via-[#6D3B1D] to-[#34180B] border border-[#E5BB97]/42 flex items-center justify-center text-white transition-transform duration-300 hover:scale-110"
+                  >
+                    <Cpu className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                </div>
+
+                {/* Tilted Floating Frosted Studio Identity Card at Bottom-Start (matching reference) */}
+                <div className="hero-3d-nameplate absolute bottom-1 start-3 sm:bottom-5 sm:start-9 z-40">
+                  <div className="rounded-2xl bg-white/95 dark:bg-[#0D0806]/92 border border-[#3D2414]/15 dark:border-[#C4936E]/26 shadow-[0_18px_40px_rgba(61,36,20,0.18)] dark:shadow-[0_20px_46px_rgba(0,0,0,0.78)] backdrop-blur-md px-3.5 sm:px-4.5 py-2.5 sm:py-3 flex items-center gap-3">
+                    <span className="relative flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#F4E6D8] dark:bg-[#23140C] border border-[#A9744F]/35 shrink-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#A9744F] to-[#F3D8BF] shadow-[0_0_10px_rgba(229,187,151,0.9)]" />
+                    </span>
+                    <div>
+                      <div
+                        dir="ltr"
+                        className="text-xs sm:text-sm font-extrabold text-[#1B100A] dark:text-[#FBF4EC] leading-tight tracking-tight"
+                      >
+                        {copy.brandName}
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-[#634A3B] dark:text-[#B9A494] leading-tight mt-0.5">
+                        {copy.brandSubtitle}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

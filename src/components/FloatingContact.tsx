@@ -9,7 +9,7 @@ interface FloatingContactProps {
 }
 
 interface FloatingOrbItem {
-  id: 'whatsapp' | 'telegram' | 'instagram' | 'facebook' | 'tiktok' | 'call';
+  id: 'whatsapp' | 'telegram' | 'instagram' | 'tiktok' | 'call';
   name: string;
   href: string;
   circleClass: string;
@@ -43,14 +43,6 @@ const FLOATING_SOCIAL_ORBS: FloatingOrbItem[] = [
     external: true,
   },
   {
-    id: 'facebook',
-    name: 'Facebook',
-    href: 'https://facebook.com/kalistudio.tech',
-    circleClass:
-      'bg-[#1877F2] hover:bg-[#1466D1] text-white shadow-[0_8px_26px_rgba(24,119,242,0.45)]',
-    external: true,
-  },
-  {
     id: 'tiktok',
     name: 'TikTok',
     href: 'https://tiktok.com/@kalistudio',
@@ -74,11 +66,9 @@ const OPEN_DELAY_CLASSES = [
   'fab-open-2',
   'fab-open-3',
   'fab-open-4',
-  'fab-open-5',
 ];
 
 const CLOSE_DELAY_CLASSES = [
-  'fab-close-0',
   'fab-close-1',
   'fab-close-2',
   'fab-close-3',
@@ -104,12 +94,6 @@ function OrbIcon({ id }: { id: FloatingOrbItem['id'] }) {
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
           <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.81.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.81-.41 2.23a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.81-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.81.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14c-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.39 2.12a5.88 5.88 0 0 0 2.12 1.39c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.39 5.88 5.88 0 0 0 1.39-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.39-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
-        </svg>
-      );
-    case 'facebook':
-      return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
-          <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.09 24 12.07Z" />
         </svg>
       );
     case 'tiktok':
