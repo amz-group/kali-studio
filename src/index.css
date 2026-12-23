@@ -21,61 +21,83 @@
   }
 }
 
-/* Interactive Mouse-Following Espresso Illumination Layer (Zero Grid Squares) */
-.espresso-cursor-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
+/* GPU-Composited Mouse-Following Espresso Orb (Zero :root Reflow, Zero Full-Screen Blend) */
+.espresso-cursor-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 9999px;
   pointer-events: none;
-  opacity: var(--cursor-visible, 0.56);
-  transition: opacity 0.45s ease;
-  background:
-    radial-gradient(
-      240px circle at var(--cursor-x, 50vw) var(--cursor-y, 36vh),
-      rgba(212, 167, 132, 0.26) 0%,
-      rgba(150, 91, 55, 0.16) 44%,
-      transparent 76%
-    ),
-    radial-gradient(
-      640px circle at var(--cursor-x, 50vw) var(--cursor-y, 36vh),
-      rgba(138, 78, 42, 0.30) 0%,
-      rgba(92, 48, 22, 0.15) 38%,
-      rgba(42, 20, 9, 0.05) 62%,
-      transparent 78%
-    );
-  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    circle,
+    rgba(212, 167, 132, 0.22) 0%,
+    rgba(138, 78, 42, 0.16) 34%,
+    rgba(82, 42, 19, 0.06) 58%,
+    transparent 74%
+  );
 }
 
-/* Crisp Light Mode: subtle warm espresso aura using multiply so white cards & ink text stay 100% sharp */
-html:not(.dark) .espresso-cursor-spotlight {
-  background:
-    radial-gradient(
-      260px circle at var(--cursor-x, 50vw) var(--cursor-y, 36vh),
-      rgba(169, 116, 79, 0.085) 0%,
-      rgba(138, 82, 48, 0.04) 45%,
-      transparent 74%
-    ),
-    radial-gradient(
-      540px circle at var(--cursor-x, 50vw) var(--cursor-y, 36vh),
-      rgba(138, 82, 48, 0.05) 0%,
-      rgba(117, 68, 38, 0.02) 42%,
-      transparent 70%
-    );
-  mix-blend-mode: multiply;
+html:not(.dark) .espresso-cursor-orb {
+  background: radial-gradient(
+    circle,
+    rgba(169, 116, 79, 0.11) 0%,
+    rgba(138, 82, 48, 0.05) 38%,
+    transparent 70%
+  );
 }
 
-/* Luminous Espresso Crema & Dark Roast Shimmer Text */
+/* Zero-Blur Ambient Espresso Radial Glows (replaces GPU-heavy filter: blur(140px)) */
+.espresso-ambient-glow-1 {
+  background: radial-gradient(
+    circle,
+    rgba(196, 147, 110, 0.18) 0%,
+    rgba(169, 116, 79, 0.06) 44%,
+    transparent 72%
+  );
+}
+
+html.dark .espresso-ambient-glow-1 {
+  background: radial-gradient(
+    circle,
+    rgba(138, 78, 42, 0.26) 0%,
+    rgba(92, 48, 22, 0.11) 44%,
+    transparent 72%
+  );
+}
+
+.espresso-ambient-glow-2 {
+  background: radial-gradient(
+    circle,
+    rgba(169, 116, 79, 0.14) 0%,
+    rgba(117, 68, 38, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+html.dark .espresso-ambient-glow-2 {
+  background: radial-gradient(
+    circle,
+    rgba(117, 68, 38, 0.22) 0%,
+    rgba(68, 34, 15, 0.09) 45%,
+    transparent 72%
+  );
+}
+
+/* Luminous Espresso Crema & Dark Roast Metallic Text (Zero Main-Thread Paint Loop) */
 .espresso-text-gradient {
-  background-image: linear-gradient(120deg, #E8D2BE 0%, #B37E56 36%, #FFF4E8 50%, #734427 74%, #E8D2BE 100%);
-  background-size: 220% 100%;
+  background-image: linear-gradient(120deg, #F0DAC4 0%, #C4936E 40%, #FFF4E8 56%, #8C5633 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: espresso-shine 6.5s linear infinite;
 }
 
 html:not(.dark) .espresso-text-gradient {
-  background-image: linear-gradient(120deg, #3A1D0E 0%, #8C5633 38%, #1C0D06 54%, #754426 78%, #3A1D0E 100%);
+  background-image: linear-gradient(120deg, #3A1D0E 0%, #8C5633 42%, #1C0D06 60%, #754426 100%);
 }
 
 /* Deep Roasted Espresso Primary CTA Button with Tactile Spring & Sheen */
@@ -247,12 +269,10 @@ html.dark .espresso-card-interactive:hover {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-44px, -6px, 0) scale(0.968);
-    filter: blur(6px);
+    transform: translate3d(-32px, -4px, 0) scale(0.98);
   }
 }
 
@@ -260,38 +280,32 @@ html.dark .espresso-card-interactive:hover {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
   }
   100% {
     opacity: 0;
-    transform: translate3d(44px, -6px, 0) scale(0.968);
-    filter: blur(6px);
+    transform: translate3d(32px, -4px, 0) scale(0.98);
   }
 }
 
 @keyframes page-enter-forward {
   0% {
     opacity: 0;
-    transform: translate3d(52px, 18px, 0) scale(0.972);
-    filter: blur(6px);
+    transform: translate3d(36px, 12px, 0) scale(0.982);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
   }
 }
 
 @keyframes page-enter-backward {
   0% {
     opacity: 0;
-    transform: translate3d(-52px, 18px, 0) scale(0.972);
-    filter: blur(6px);
+    transform: translate3d(-36px, 12px, 0) scale(0.982);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
   }
 }
 
@@ -584,41 +598,41 @@ html.dark .espresso-card-interactive:hover {
 }
 
 .page-stage-exit-forward {
-  animation: page-exit-forward 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
-  will-change: opacity, transform, filter;
+  animation: page-exit-forward 0.19s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: opacity, transform;
 }
 
 .page-stage-exit-backward {
-  animation: page-exit-backward 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
-  will-change: opacity, transform, filter;
+  animation: page-exit-backward 0.19s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: opacity, transform;
 }
 
 .page-stage-enter-forward {
-  animation: page-enter-forward 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity, transform, filter;
+  animation: page-enter-forward 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
 }
 
 .page-stage-enter-backward {
-  animation: page-enter-backward 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity, transform, filter;
+  animation: page-enter-backward 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
 }
 
 .page-transition-beam {
   background: linear-gradient(90deg, #3E2010 0%, #8C5633 35%, #F2DEC8 68%, #C4936E 100%);
-  box-shadow: 0 0 20px rgba(196, 147, 110, 0.8);
-  animation: page-sweep-beam 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: 0 0 14px rgba(196, 147, 110, 0.65);
+  animation: page-sweep-beam 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .page-curtain-primary-forward {
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(24, 11, 5, 0.86) 24%,
-    rgba(62, 32, 16, 0.92) 50%,
-    rgba(24, 11, 5, 0.86) 76%,
+    rgba(24, 11, 5, 0.88) 24%,
+    rgba(62, 32, 16, 0.94) 50%,
+    rgba(24, 11, 5, 0.88) 76%,
     transparent 100%
   );
-  animation: curtain-sweep-forward 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: curtain-sweep-forward 0.56s cubic-bezier(0.76, 0, 0.24, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -626,12 +640,12 @@ html.dark .espresso-card-interactive:hover {
   background: linear-gradient(
     75deg,
     transparent 0%,
-    rgba(24, 11, 5, 0.86) 24%,
-    rgba(62, 32, 16, 0.92) 50%,
-    rgba(24, 11, 5, 0.86) 76%,
+    rgba(24, 11, 5, 0.88) 24%,
+    rgba(62, 32, 16, 0.94) 50%,
+    rgba(24, 11, 5, 0.88) 76%,
     transparent 100%
   );
-  animation: curtain-sweep-backward 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: curtain-sweep-backward 0.56s cubic-bezier(0.76, 0, 0.24, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -639,9 +653,9 @@ html:not(.dark) .page-curtain-primary-forward {
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(117, 68, 38, 0.24) 24%,
-    rgba(245, 236, 224, 0.92) 50%,
-    rgba(117, 68, 38, 0.24) 76%,
+    rgba(117, 68, 38, 0.26) 24%,
+    rgba(248, 241, 232, 0.94) 50%,
+    rgba(117, 68, 38, 0.26) 76%,
     transparent 100%
   );
 }
@@ -650,9 +664,9 @@ html:not(.dark) .page-curtain-primary-backward {
   background: linear-gradient(
     75deg,
     transparent 0%,
-    rgba(117, 68, 38, 0.24) 24%,
-    rgba(245, 236, 224, 0.92) 50%,
-    rgba(117, 68, 38, 0.24) 76%,
+    rgba(117, 68, 38, 0.26) 24%,
+    rgba(248, 241, 232, 0.94) 50%,
+    rgba(117, 68, 38, 0.26) 76%,
     transparent 100%
   );
 }
@@ -662,10 +676,10 @@ html:not(.dark) .page-curtain-primary-backward {
     105deg,
     transparent 26%,
     rgba(212, 167, 132, 0.34) 49%,
-    rgba(255, 244, 232, 0.24) 51%,
+    rgba(255, 244, 232, 0.22) 51%,
     transparent 74%
   );
-  animation: curtain-sweep-forward 0.66s cubic-bezier(0.76, 0, 0.24, 1) 45ms forwards;
+  animation: curtain-sweep-forward 0.52s cubic-bezier(0.76, 0, 0.24, 1) 35ms forwards;
   will-change: transform, opacity;
 }
 
@@ -674,15 +688,15 @@ html:not(.dark) .page-curtain-primary-backward {
     75deg,
     transparent 26%,
     rgba(212, 167, 132, 0.34) 49%,
-    rgba(255, 244, 232, 0.24) 51%,
+    rgba(255, 244, 232, 0.22) 51%,
     transparent 74%
   );
-  animation: curtain-sweep-backward 0.66s cubic-bezier(0.76, 0, 0.24, 1) 45ms forwards;
+  animation: curtain-sweep-backward 0.52s cubic-bezier(0.76, 0, 0.24, 1) 35ms forwards;
   will-change: transform, opacity;
 }
 
 .page-curtain-emblem {
-  animation: curtain-emblem-pop 0.66s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: curtain-emblem-pop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 

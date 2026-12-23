@@ -68,7 +68,7 @@ export function SplashScreen({ brandName, subtitle, onReveal }: SplashScreenProp
       {/* Breathing Ambient Espresso Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute w-[380px] h-[380px] rounded-full bg-gradient-to-br from-[#7C4A2B]/18 dark:from-[#7C4A2B]/32 via-[#4A2511]/12 dark:via-[#4A2511]/26 to-transparent blur-[110px] animate-sp-breathe"
+        className="pointer-events-none absolute w-[420px] h-[420px] rounded-full espresso-ambient-glow-1 animate-sp-breathe"
       />
 
       {/* Emblem with Dual Expanding Pulse Rings matching Darya Digital Splash */}
@@ -86,6 +86,7 @@ export function SplashScreen({ brandName, subtitle, onReveal }: SplashScreenProp
           <img
             src={KALI_LOGO_SRC}
             alt="Kali Studio"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-contain"
           />

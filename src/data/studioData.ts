@@ -1,8 +1,8 @@
 import type { AwardItem, ProjectItem, ServiceItem, SystemItem } from '../types/studio';
 
-export const KALI_LOGO_SRC = '/assets/aistudio/Kali_Studio_9bc80a53.png';
-export const MOHAMMED_PHOTO_SRC = '/assets/aistudio/Mohammed_Image_png_a4b5f0bb.PNG';
-export const ANAS_PHOTO_SRC = '/src/assets/images/anas_espresso_portrait_1798016347349.jpg';
+export const KALI_LOGO_SRC = '/assets/opt/kali-logo.webp';
+export const MOHAMMED_PHOTO_SRC = '/assets/opt/mohammed.webp';
+export const ANAS_PHOTO_SRC = '/assets/opt/anas.webp';
 
 export interface SocialAppItem {
   id: 'whatsapp' | 'telegram' | 'instagram' | 'facebook' | 'tiktok' | 'linkedin' | 'github';
@@ -92,7 +92,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Export Fidelity',
     impactValue: 'PNG · SVG · 300 DPI PDF',
     stack: ['React', 'TypeScript', 'PWA', 'SVG / PDF', 'EN · KU · AR'],
-    image: '/assets/projects/qrcode.png',
+    image: '/assets/projects/qrcode.webp',
     liveUrl: 'https://qrcode.krdgroup.dev',
     accentGradient: 'from-[#1C0D06] via-[#462411] to-[#754426]',
     featured: true,
@@ -113,7 +113,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Studio Modules',
     impactValue: 'Links · Cards · Analytics',
     stack: ['React', 'TypeScript', 'Cloud Auth', 'QR Share', 'EN · KU · AR'],
-    image: '/assets/projects/clink.png',
+    image: '/assets/projects/clink.webp',
     liveUrl: 'https://clink.krdgroup.dev',
     accentGradient: 'from-[#170A05] via-[#3E1F0F] to-[#6B3B1E]',
     featured: true,
@@ -134,7 +134,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Venue Capabilities',
     impactValue: 'Cloud Sync · Print QR',
     stack: ['React', 'TypeScript', 'Cloud Sync', 'PWA', 'Kurdish RTL · EN'],
-    image: '/assets/projects/menustudio.png',
+    image: '/assets/projects/menustudio.webp',
     liveUrl: 'https://menustudio.krdgroup.dev',
     accentGradient: 'from-[#221007] via-[#4B2714] to-[#7A482A]',
     featured: true,
@@ -155,7 +155,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Curriculum Coverage',
     impactValue: '8 Interactive Algorithms',
     stack: ['React', 'TypeScript', 'Algorithm Engine', 'Data Visualization'],
-    image: '/assets/projects/algorithm.png',
+    image: '/assets/projects/algorithm.webp',
     liveUrl: 'https://algorithm.krdgroup.dev',
     accentGradient: 'from-[#140904] via-[#381C0E] to-[#66391D]',
     featured: true,
@@ -176,7 +176,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Solver Suite',
     impactValue: '9+ Step-by-Step Solvers',
     stack: ['React', 'TypeScript', 'Symbolic Math', 'Logic Design'],
-    image: '/assets/projects/math.png',
+    image: '/assets/projects/math.webp',
     liveUrl: 'https://math.krdgroup.dev',
     accentGradient: 'from-[#1E0E07] via-[#4A2613] to-[#7B4829]',
     featured: true,
@@ -197,7 +197,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Regional Coverage',
     impactValue: '74 Kurdistan Cities',
     stack: ['React', 'TypeScript', 'Live Weather API', 'Kurdish RTL'],
-    image: '/assets/projects/weather.png',
+    image: '/assets/projects/weather.webp',
     liveUrl: 'https://weather.krdgroup.dev/',
     accentGradient: 'from-[#120804] via-[#34190C] to-[#5E341B]',
     featured: true,
@@ -218,7 +218,7 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
     impactLabel: 'Live Telemetry',
     impactValue: 'Download · Upload · Ping',
     stack: ['React', 'TypeScript', 'Network Telemetry', 'Kurdish · EN'],
-    image: '/assets/projects/wifi.png',
+    image: '/assets/projects/wifi.webp',
     liveUrl: 'https://wifi.krdgroup.dev/',
     accentGradient: 'from-[#1A0B05] via-[#412110] to-[#754426]',
     featured: true,

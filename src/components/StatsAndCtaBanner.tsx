@@ -47,7 +47,7 @@ export function StatsAndCtaBanner({ copy, onNavigate }: StatsAndCtaBannerProps) 
           <div className="relative rounded-[28px] bg-white dark:bg-[#0E0A08] border border-[#3D2414]/12 dark:border-[#B37E56]/16 shadow-[0_14px_40px_rgba(32,18,10,0.06)] dark:shadow-none px-6 sm:px-12 py-14 sm:py-16 text-center overflow-hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-[#754426]/12 dark:bg-[#754426]/22 blur-[95px] animate-ambient-float"
+              className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[580px] h-[300px] rounded-full espresso-ambient-glow-1"
             />
 
             <div className="relative z-10 max-w-2xl mx-auto">

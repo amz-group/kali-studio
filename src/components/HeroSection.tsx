@@ -65,14 +65,14 @@ export function HeroSection({ copy, onNavigate }: HeroSectionProps) {
   return (
     <>
       <section className="relative min-h-[92vh] pt-28 pb-14 lg:pt-32 lg:pb-16 overflow-hidden bg-[#FCFBF9] dark:bg-[#040404] flex flex-col justify-between transition-colors duration-300">
-        {/* Ambient Deep Roasted Espresso Glows */}
+        {/* Zero-Blur Ambient Deep Roasted Espresso Glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -start-24 w-[520px] h-[520px] rounded-full bg-[#C4936E]/14 dark:bg-[#754426]/20 blur-[140px] animate-ambient-float"
+          className="pointer-events-none absolute -top-36 -start-32 w-[620px] h-[620px] rounded-full espresso-ambient-glow-1"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/4 -end-24 w-[560px] h-[560px] rounded-full bg-[#A9744F]/10 dark:bg-[#5C321A]/18 blur-[150px] animate-ambient-float-slow"
+          className="pointer-events-none absolute top-1/4 -end-32 w-[640px] h-[640px] rounded-full espresso-ambient-glow-2"
         />
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center my-auto">
@@ -182,6 +182,8 @@ export function HeroSection({ copy, onNavigate }: HeroSectionProps) {
                 <img
                   src={KALI_LOGO_SRC}
                   alt="Kali Studio Mascot Emblem"
+                  decoding="async"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain scale-105"
                 />

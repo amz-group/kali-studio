@@ -25,10 +25,10 @@ export function AboutSection({ lang, copy }: AboutSectionProps) {
 
   return (
     <section className="relative pt-24 sm:pt-28 pb-20 sm:pb-24 bg-[#FCFBF9] dark:bg-[#040404] overflow-hidden transition-colors duration-300">
-      {/* Subtle Ambient Roasted Espresso Top Glow matching Darya About page */}
+      {/* Zero-Blur Ambient Roasted Espresso Top Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] sm:w-[640px] h-[260px] sm:h-[300px] rounded-full bg-[#C4936E]/14 dark:bg-[#754426]/18 blur-[125px] animate-ambient-float"
+        className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full espresso-ambient-glow-1"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-24">
@@ -70,10 +70,10 @@ export function AboutSection({ lang, copy }: AboutSectionProps) {
                 <Reveal direction="scale" className="lg:col-span-5 flex justify-center">
                   {isTransparentCutout ? (
                     <div className="group relative w-full max-w-[330px] sm:max-w-[400px] aspect-[4/4.85] mx-auto">
-                      {/* Ambient deep roasted espresso glow radiating behind the rounded-square card */}
+                      {/* Zero-blur warm espresso radial backdrop glow */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-4 bottom-2 top-[22%] rounded-[36px] bg-gradient-to-br from-[#8C5633]/25 via-[#5C321A]/20 to-transparent dark:from-[#7B4829]/45 dark:via-[#4A2613]/40 dark:to-[#1C0D06]/35 blur-2xl"
+                        className="pointer-events-none absolute -inset-4 top-[14%] rounded-full espresso-ambient-glow-1"
                       />
 
                       {/* Clipped bottom-radius stage so suit terminates inside the rounded card while head pops freely above */}
@@ -104,6 +104,8 @@ export function AboutSection({ lang, copy }: AboutSectionProps) {
                         <img
                           src={photoSrc}
                           alt={`${leader.name} — ${leader.role}`}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="relative z-10 h-[99%] w-auto max-w-none object-contain object-bottom select-none transition-transform duration-500 group-hover:scale-[1.03] drop-shadow-[0_14px_24px_rgba(42,20,9,0.34)] dark:drop-shadow-[0_18px_28px_rgba(4,4,4,0.65)]"
                         />
@@ -125,6 +127,8 @@ export function AboutSection({ lang, copy }: AboutSectionProps) {
                       <img
                         src={photoSrc}
                         alt={`${leader.name} — ${leader.role}`}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-center select-none transition-transform duration-500 group-hover:scale-[1.03]"
                       />

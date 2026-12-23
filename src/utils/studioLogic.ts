@@ -167,4 +167,15 @@ export function getVisualSlideDirection(
   return logicalDir === 'forward' ? 'backward' : 'forward';
 }
 
+export function getPageFromPath(pathname: string): PageId {
+  const cleaned = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!cleaned || cleaned === 'home') return 'home';
+  if ((PAGE_SEQUENCE as string[]).includes(cleaned)) {
+    return cleaned as PageId;
+  }
+  return 'home';
+}
 
+export function getPathFromPage(page: PageId): string {
+  return page === 'home' ? '/' : `/${page}`;
+}

@@ -5,7 +5,9 @@ import {
   filterProjects,
   filterSystems,
   generateInquiryReference,
+  getPageFromPath,
   getPageTransitionDirection,
+  getPathFromPage,
   getVisualSlideDirection,
   hasValidationErrors,
   interpolateStat,
@@ -211,5 +213,20 @@ test('localized content returns complete translated entries for KU and AR', () =
   assert.equal(getLocalizedServices('ar').length, 6);
   assert.equal(getLocalizedAwards('ku').length, 6);
 });
+
+test('getPageFromPath and getPathFromPage map SPA routes cleanly for Vercel rewrites', () => {
+  assert.equal(getPageFromPath('/'), 'home');
+  assert.equal(getPageFromPath('/home'), 'home');
+  assert.equal(getPageFromPath('/about'), 'about');
+  assert.equal(getPageFromPath('/projects/'), 'projects');
+  assert.equal(getPageFromPath('/CONTACT'), 'contact');
+  assert.equal(getPageFromPath('/unknown-route'), 'home');
+
+  assert.equal(getPathFromPage('home'), '/');
+  assert.equal(getPathFromPage('about'), '/about');
+  assert.equal(getPathFromPage('projects'), '/projects');
+  assert.equal(getPathFromPage('contact'), '/contact');
+});
+
 
 

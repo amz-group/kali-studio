@@ -179,6 +179,8 @@ export function ProjectsSection({
                         <img
                           src={project.image}
                           alt={project.title}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           onError={() =>
                             setImgErrors((prev) => ({ ...prev, [project.id]: true }))
@@ -341,6 +343,7 @@ export function ProjectsSection({
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />

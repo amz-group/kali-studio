@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang, PageId, Theme } from './types/studio';
 import { TRANSLATIONS } from './data/translations';
 import { KALI_LOGO_SRC } from './data/studioData';
 import {
+  getPageFromPath,
   getPageTransitionDirection,
+  getPathFromPage,
   getVisualSlideDirection,
   toggleFavoriteId,
   type TransitionDirection,
@@ -11,28 +13,44 @@ import {
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { SystemsSection } from './components/SystemsSection';
-import { ServicesSection } from './components/ServicesSection';
-import { AwardsSection } from './components/AwardsSection';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
-import { StatsAndCtaBanner } from './components/StatsAndCtaBanner';
 import { Footer } from './components/Footer';
 import { FloatingContact } from './components/FloatingContact';
 import { SplashScreen } from './components/SplashScreen';
 import { EspressoCursorGlow } from './components/EspressoCursorGlow';
 
+const SystemsSection = lazy(() =>
+  import('./components/SystemsSection').then((m) => ({ default: m.SystemsSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const AwardsSection = lazy(() =>
+  import('./components/AwardsSection').then((m) => ({ default: m.AwardsSection }))
+);
+const AboutSection = lazy(() =>
+  import('./components/AboutSection').then((m) => ({ default: m.AboutSection }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const StatsAndCtaBanner = lazy(() =>
+  import('./components/StatsAndCtaBanner').then((m) => ({ default: m.StatsAndCtaBanner }))
+);
+
 const STORAGE_FAVS_KEY = 'kali_studio_favorites';
 const STORAGE_THEME_KEY = 'kali_studio_theme';
 const STORAGE_LANG_KEY = 'kali_studio_lang';
-const EXIT_DURATION_MS = 250;
-const ENTER_DURATION_MS = 580;
+const EXIT_DURATION_MS = 190;
+const ENTER_DURATION_MS = 420;
 
 type TransitionPhase = 'idle' | 'exiting' | 'entering';
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>('home');
-  const [navHighlightPage, setNavHighlightPage] = useState<PageId>('home');
+  const initialPage: PageId =
+    typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'home';
+
+  const [activePage, setActivePage] = useState<PageId>(initialPage);
+  const [navHighlightPage, setNavHighlightPage] = useState<PageId>(initialPage);
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('idle');
   const [transitionDir, setTransitionDir] = useState<TransitionDirection>('forward');
   const [transitionRunId, setTransitionRunId] = useState<number>(0);
@@ -105,11 +123,33 @@ export default function App() {
   }, [favorites]);
 
   useEffect(() => {
+    const handlePopState = () => {
+      const page = getPageFromPath(window.location.pathname);
+      setActivePage(page);
+      setNavHighlightPage(page);
+      setTransitionPhase('idle');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
     return () => {
+      window.removeEventListener('popstate', handlePopState);
       if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
       if (enterTimerRef.current !== null) window.clearTimeout(enterTimerRef.current);
     };
   }, []);
+
+  const syncHistoryPath = (nextPage: PageId) => {
+    try {
+      const targetPath = getPathFromPage(nextPage);
+      const search = window.location.search || '';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page: nextPage }, '', `${targetPath}${search}`);
+      }
+    } catch {
+      // ignore restricted history environments
+    }
+  };
 
   const handleNavigate = (nextPage: PageId) => {
     if (nextPage === navHighlightPage && transitionPhase === 'idle') {
@@ -125,6 +165,8 @@ export default function App() {
       window.clearTimeout(enterTimerRef.current);
       enterTimerRef.current = null;
     }
+
+    syncHistoryPath(nextPage);
 
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -183,10 +225,10 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#FCFBF9] text-[#1B100A] dark:bg-[#040404] dark:text-[#FBF4EC] transition-colors duration-300">
-      {/* Interactive Mouse-Following Espresso Spotlight */}
+      {/* GPU-Composited Mouse-Following Espresso Orb */}
       <EspressoCursorGlow />
 
-      {/* Cinematic Dual-Sheet Espresso Curtain Wipe & Emblem Transition Overlay */}
+      {/* GPU-Composited Dual-Sheet Espresso Curtain Wipe & Emblem Transition Overlay */}
       {transitionPhase !== 'idle' && (
         <div
           key={`sweep-${transitionRunId}`}
@@ -195,7 +237,7 @@ export default function App() {
         >
           <div className="fixed top-0 inset-x-0 h-[3px] page-transition-beam" />
           <div
-            className={`absolute -inset-x-[12%] inset-y-0 backdrop-blur-[3px] ${
+            className={`absolute -inset-x-[12%] inset-y-0 ${
               transitionDir === 'forward'
                 ? 'page-curtain-primary-forward'
                 : 'page-curtain-primary-backward'
@@ -214,6 +256,7 @@ export default function App() {
                 <img
                   src={KALI_LOGO_SRC}
                   alt=""
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-6 h-6 object-contain"
                 />
@@ -246,100 +289,102 @@ export default function App() {
           key={activePage === 'home' && !splashRevealed ? 'home-intro' : activePage}
           className={stageAnimationClass}
         >
-          {activePage === 'home' && (
-            <>
-              <HeroSection copy={copy} onNavigate={handleNavigate} />
-              <ProjectsSection
-                mode="home"
-                lang={lang}
-                copy={copy}
-                favorites={favorites}
-                onToggleFavorite={handleToggleFavorite}
-                onViewAll={() => handleNavigate('projects')}
-                onRequestProject={handleInquire}
-              />
-              <ServicesSection
-                mode="home"
-                lang={lang}
-                copy={copy}
-                onInquireService={handleInquire}
-              />
-              <SystemsSection
-                mode="home"
-                lang={lang}
-                copy={copy}
-                onViewAll={() => handleNavigate('systems')}
-                onRequestDemo={(sysName) =>
-                  handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
-                }
-              />
-              <AwardsSection
-                mode="home"
-                lang={lang}
-                copy={copy}
-                onViewAll={() => handleNavigate('awards')}
-              />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+          <Suspense fallback={<div className="min-h-[60vh]" />}>
+            {activePage === 'home' && (
+              <>
+                <HeroSection copy={copy} onNavigate={handleNavigate} />
+                <ProjectsSection
+                  mode="home"
+                  lang={lang}
+                  copy={copy}
+                  favorites={favorites}
+                  onToggleFavorite={handleToggleFavorite}
+                  onViewAll={() => handleNavigate('projects')}
+                  onRequestProject={handleInquire}
+                />
+                <ServicesSection
+                  mode="home"
+                  lang={lang}
+                  copy={copy}
+                  onInquireService={handleInquire}
+                />
+                <SystemsSection
+                  mode="home"
+                  lang={lang}
+                  copy={copy}
+                  onViewAll={() => handleNavigate('systems')}
+                  onRequestDemo={(sysName) =>
+                    handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
+                  }
+                />
+                <AwardsSection
+                  mode="home"
+                  lang={lang}
+                  copy={copy}
+                  onViewAll={() => handleNavigate('awards')}
+                />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'about' && (
-            <>
-              <AboutSection lang={lang} copy={copy} onNavigate={handleNavigate} />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+            {activePage === 'about' && (
+              <>
+                <AboutSection lang={lang} copy={copy} onNavigate={handleNavigate} />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'projects' && (
-            <>
-              <ProjectsSection
-                mode="full"
-                lang={lang}
-                copy={copy}
-                favorites={favorites}
-                onToggleFavorite={handleToggleFavorite}
-                onRequestProject={handleInquire}
-              />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+            {activePage === 'projects' && (
+              <>
+                <ProjectsSection
+                  mode="full"
+                  lang={lang}
+                  copy={copy}
+                  favorites={favorites}
+                  onToggleFavorite={handleToggleFavorite}
+                  onRequestProject={handleInquire}
+                />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'systems' && (
-            <>
-              <SystemsSection
-                mode="full"
-                lang={lang}
-                copy={copy}
-                onRequestDemo={(sysName) =>
-                  handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
-                }
-              />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+            {activePage === 'systems' && (
+              <>
+                <SystemsSection
+                  mode="full"
+                  lang={lang}
+                  copy={copy}
+                  onRequestDemo={(sysName) =>
+                    handleInquire(`${copy.systems.demoPrefix}: ${sysName}`)
+                  }
+                />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'services' && (
-            <>
-              <ServicesSection
-                mode="full"
-                lang={lang}
-                copy={copy}
-                onInquireService={handleInquire}
-              />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+            {activePage === 'services' && (
+              <>
+                <ServicesSection
+                  mode="full"
+                  lang={lang}
+                  copy={copy}
+                  onInquireService={handleInquire}
+                />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'awards' && (
-            <>
-              <AwardsSection mode="full" lang={lang} copy={copy} />
-              <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
-            </>
-          )}
+            {activePage === 'awards' && (
+              <>
+                <AwardsSection mode="full" lang={lang} copy={copy} />
+                <StatsAndCtaBanner copy={copy} onNavigate={handleNavigate} />
+              </>
+            )}
 
-          {activePage === 'contact' && (
-            <ContactSection lang={lang} copy={copy} prefilledTopic={prefilledTopic} />
-          )}
+            {activePage === 'contact' && (
+              <ContactSection lang={lang} copy={copy} prefilledTopic={prefilledTopic} />
+            )}
+          </Suspense>
         </div>
       </main>
 
