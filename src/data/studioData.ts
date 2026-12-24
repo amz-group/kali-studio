@@ -223,94 +223,357 @@ export const STUDIO_PROJECTS: ProjectItem[] = [
 
 export const STUDIO_SYSTEMS: SystemItem[] = [
   {
-    id: 'kali-core-erp',
+    id: 'supermarket-mba-pos',
     code: 'KS-01',
-    name: 'Kali Core ERP',
-    category: 'enterprise',
-    categoryLabel: 'Enterprise',
-    tagline: 'Financial ledger, HR, procurement & multi-branch operations',
-    description:
-      'A complete operational backbone engineered for medium-to-large enterprises with strict audit trails, Arabic/Kurdish/English localization, and real-time multi-currency reporting.',
-    deploymentTime: '4–6 weeks',
-    uptimeSla: '99.98%',
-    modules: ['General Ledger', 'Multi-Warehouse Stock', 'HR & Payroll', 'Role Permissions', 'Executive BI'],
-    architectureNote: 'Event-sourced PostgreSQL core · REST & GraphQL API · Automated daily encrypted backups',
-    accentGradient: 'from-[#1D0E07] to-[#6B3B1E]',
-  },
-  {
-    id: 'kali-pos-retail',
-    code: 'KS-02',
-    name: 'Kali Retail & POS OS',
+    name: 'Super Market POS (MBA POS)',
     category: 'commerce',
-    categoryLabel: 'Commerce',
-    tagline: 'Offline-resilient checkout, barcode inventory & chain sync',
+    categoryLabel: 'Supermarket & Retail POS',
+    tagline:
+      'Complete offline desktop supermarket system with high-speed barcode checkout, expiry control, label printing & P&L analytics',
     description:
-      'Built for high-volume supermarkets, cafes, and retail chains. Continues processing sales seamlessly if internet drops and reconciles instantly upon reconnect.',
-    deploymentTime: '2–3 weeks',
-    uptimeSla: '99.99%',
-    modules: ['Touch POS Terminal', 'Offline Queue Sync', 'Supplier Purchase Orders', 'Loyalty & Receipts', 'Branch Analytics'],
-    architectureNote: 'Local-first IndexedDB + Cloud PostgreSQL sync · ESC/POS thermal printer drivers',
-    accentGradient: 'from-[#180B05] to-[#5E341B]',
+      'Engineered specifically for supermarkets, mini-markets, and wholesale-retail stores. Runs 100% offline on a fast local database with built-in backup protection, instant Kurdish, Arabic & English switching, Dark/Light themes, retail & wholesale pricing, customer credit ledgers, and thermal barcode label printing.',
+    deploymentTime: 'Ready to Deploy',
+    uptimeSla: '100% Offline',
+    modules: [
+      'Executive Live Dashboard',
+      'High-Speed Barcode Cashier (F2 / F4 / F8)',
+      'Invoices & Partial / Full Returns',
+      'Inventory, Cost & Expiry Tracking',
+      'Product Categories Manager',
+      'Thermal & A4 Barcode Label Designer',
+      'P&L Financial Reports & Excel Export',
+      'Suppliers, Customer Debts & PIN Security',
+    ],
+    architectureNote:
+      '100% Offline local desktop engine · Instant Kurdish / Arabic / English & Dark/Light themes · Thermal receipt & barcode printers · Encrypted local backup & restore',
+    accentGradient: 'from-[#180B05] to-[#6B3B1E]',
+    highlights: [
+      { label: 'Operation Mode', value: '100% Offline Local DB' },
+      { label: 'Languages', value: 'Kurdish · Arabic · EN' },
+      { label: 'Barcode & Print', value: 'Thermal Labels & A4' },
+      { label: 'Pricing Modes', value: 'Retail & Wholesale' },
+    ],
+    screenshots: [
+      {
+        id: 'dashboard',
+        src: '/assets/systems/supermarket/01-dashboard.webp',
+        title: 'Main Executive Dashboard',
+        caption:
+          'Real-time daily sales, net profit margin, stock capital, low-stock & expiry alerts, 7-day sales chart, recent invoices, and customer credit overview.',
+      },
+      {
+        id: 'cashier',
+        src: '/assets/systems/supermarket/02-cashier.webp',
+        title: 'Cashier & Fast Barcode Checkout',
+        caption:
+          'Instant barcode scanning with keyboard shortcuts (F2 Search, F4 Hold, F8 Checkout), retail/wholesale toggle, held carts, built-in calculator, and IQD/% discounts.',
+      },
+      {
+        id: 'invoices',
+        src: '/assets/systems/supermarket/03-invoices.webp',
+        title: 'Invoices & Returns History',
+        caption:
+          'Complete searchable invoice archive with instant thermal reprinting, full or partial returns processing, and status filters.',
+      },
+      {
+        id: 'inventory',
+        src: '/assets/systems/supermarket/04-inventory.webp',
+        title: 'Inventory, Expiry & Barcode Control',
+        caption:
+          'Track purchase cost, selling price, live profit per item, stock quantities, and automated near-expiry & expired alerts.',
+      },
+      {
+        id: 'categories',
+        src: '/assets/systems/supermarket/05-categories.webp',
+        title: 'Product Categories Manager',
+        caption:
+          'Organize store departments (Dairy, Beverages, Grocery, Bakery, Produce, Snacks & more) with custom icons, colors, and category capital totals.',
+      },
+      {
+        id: 'barcode',
+        src: '/assets/systems/supermarket/06-barcode.webp',
+        title: 'Barcode Label Designer & Print Center',
+        caption:
+          'Batch-design and preview thermal shelf & item labels (38×25mm, 50×30mm, 70×40mm, and 3-column A4) with store name, IQD price, and expiry date.',
+      },
+      {
+        id: 'reports',
+        src: '/assets/systems/supermarket/07-reports.webp',
+        title: 'Financial & P&L Profit Reports',
+        caption:
+          'Full Profit & Loss statement (Revenue, Discounts, COGS, Gross & Net Profit), custom date ranges, area/bar charts, print view, and one-click Excel export.',
+      },
+      {
+        id: 'settings',
+        src: '/assets/systems/supermarket/08-settings.webp',
+        title: 'System Settings & Multi-Language Control',
+        caption:
+          'Customize store identity in Kurdish, Arabic & English, receipt design, currency & tax rules, staff PIN permissions, and local database backups.',
+      },
+    ],
   },
   {
-    id: 'kali-cloud-gateway',
+    id: 'restaurants-mba-pos',
+    code: 'KS-02',
+    name: 'Restaurants POS (MBA Restaurants)',
+    category: 'hospitality',
+    categoryLabel: 'Restaurants, Cafes & Hospitality',
+    tagline:
+      'All-in-one offline restaurant management system with visual POS cashier, live Kitchen Display (KDS), multi-hall table control & staff payroll',
+    description:
+      'Built end-to-end for restaurants, grills, cafes, and hospitality venues. Operates 100% offline with local multi-device syncing across cashier, waiter, and kitchen screens, instant Kurdish, Arabic & English switching, Dine-in / Takeaway / Delivery workflows, visual dish menus, reservations, and daily/monthly/yearly financial analytics.',
+    deploymentTime: 'Ready to Deploy',
+    uptimeSla: '100% Offline',
+    modules: [
+      'Visual Cashier POS (Dine-in · Takeaway · Delivery)',
+      'Live Kitchen Display System (KDS) & Station Routing',
+      'Multi-Hall Tables, Reservations & Transfers',
+      'Multilingual Menu Categories & Dish Photos',
+      'Waiters, Chefs, Shifts & Monthly Payroll',
+      'Daily / Monthly / Yearly Financial Reports',
+      'Receipt Designer, Brand Logo & Color Themes',
+      'Local Multi-Device Sync, Roles & Offline Backups',
+    ],
+    architectureNote:
+      '100% Offline local server & multi-device LAN sync · Instant Kurdish / Arabic / English · Kitchen station routing (Grill, Main, Cold/Drinks) · Custom receipt branding, PIN roles & laptop backup',
+    accentGradient: 'from-[#140B06] to-[#5E341B]',
+    highlights: [
+      { label: 'Service Modes', value: 'Dine-in · Takeaway · Delivery' },
+      { label: 'Kitchen Display', value: 'Live KDS & Prep Timers' },
+      { label: 'Languages', value: 'Kurdish · Arabic · EN' },
+      { label: 'Connectivity', value: '100% Offline + LAN Sync' },
+    ],
+    screenshots: [
+      {
+        id: 'cashier',
+        src: '/assets/systems/restaurants/01-cashier.webp',
+        title: 'Restaurant Cashier & Visual Order POS',
+        caption:
+          'Fast visual dish grid with photos, prep times, Dine-in / Takeaway / Delivery modes, live open-orders strip, waiter & table assignment, preset discounts, Send to Kitchen, and receipt checkout.',
+      },
+      {
+        id: 'kitchen',
+        src: '/assets/systems/restaurants/02-kitchen.webp',
+        title: 'Live Kitchen Display System (KDS)',
+        caption:
+          'Real-time station tickets (Grill, Main Kitchen, Cold & Drinks) with consolidated prep totals, elapsed timers, chef notes, item check-offs, and one-tap Ready for Waiter notifications.',
+      },
+      {
+        id: 'tables',
+        src: '/assets/systems/restaurants/03-tables.webp',
+        title: 'Multi-Hall Floor & Table Management',
+        caption:
+          'Live hall overview (Main Hall, Family Section, Garden & Outdoor) with color-coded table statuses, order progress timeline, running bill preview, reservations, waiter assignment, and table transfer.',
+      },
+      {
+        id: 'categories',
+        src: '/assets/systems/restaurants/04-categories.webp',
+        title: 'Menu Categories & Color Coding',
+        caption:
+          'Organize menu sections in Kurdish, Arabic & English (Charcoal Grills, Kurdish Classics, Fast Food, Soups & Salads, Beverages, Desserts) with custom color accents and dish counts.',
+      },
+      {
+        id: 'menu',
+        src: '/assets/systems/restaurants/05-menu.webp',
+        title: 'Menu Items, Photos & Pricing Manager',
+        caption:
+          'Manage dishes with offline local photos, trilingual names, item codes, kitchen station routing, preparation minutes, IQD pricing, and instant Available / Sold-out toggles.',
+      },
+      {
+        id: 'staff',
+        src: '/assets/systems/restaurants/06-staff.webp',
+        title: 'Staff, Shifts & Monthly Payroll',
+        caption:
+          'Track waiters, cashiers, chefs, managers, and delivery staff across full-day, morning, and evening shifts with contact details, active status, and monthly payroll totals.',
+      },
+      {
+        id: 'reports',
+        src: '/assets/systems/restaurants/07-reports.webp',
+        title: 'Financial Reports & Sales Analytics',
+        caption:
+          'Daily, monthly, and yearly Revenue vs. Expenses charts, net profit margin, payment method breakdown (Cash / Card / Mixed), order type totals, top-selling dishes, print view, and Excel (CSV) export.',
+      },
+      {
+        id: 'settings',
+        src: '/assets/systems/restaurants/08-settings.webp',
+        title: 'Offline Control, Branding & Device Sync',
+        caption:
+          'Customize restaurant logo, trilingual branch info, IQD/USD rate & service charge, UI color themes, staff roles & passwords, receipt layout, local device pairing, and offline backups.',
+      },
+    ],
+  },
+  {
+    id: 'pharmacy-lab-mba',
     code: 'KS-03',
-    name: 'Kali Cloud Gateway',
-    category: 'cloud',
-    categoryLabel: 'Cloud & AI',
-    tagline: 'Zero-trust API routing, SSO identity & live telemetry',
+    name: 'Pharmacy & Laboratory (MBA Pharmacy)',
+    category: 'sector',
+    categoryLabel: 'Pharmacy & Medical Laboratory',
+    tagline:
+      'Unified offline pharmacy POS and medical laboratory system with batch expiry tracking, barcode camera scanning, official lab reports & P&L accounting',
     description:
-      'A hardened enterprise ingress layer that unifies microservices, enforces OAuth2/JWT security policies, throttles abuse, and streams metrics without latency overhead.',
-    deploymentTime: '1–2 weeks',
-    uptimeSla: '99.99%',
-    modules: ['Unified SSO', 'Rate Limiting', 'Audit Logging', 'Canary Routing', 'Alert Pipelines'],
-    architectureNote: 'Rust edge proxy · OpenTelemetry exporter · Kubernetes Helm deployment',
-    accentGradient: 'from-[#140904] to-[#542E17]',
+      'Purpose-built for pharmacies, medical centers, and diagnostic laboratories. Runs 100% offline on a fast local database with instant Kurdish, Arabic & English switching, trade & generic drug search, barcode camera scanning, batch & expiry warnings, medical lab orders & printable official test reports, patient records, and unified pharmacy + lab accounting.',
+    deploymentTime: 'Ready to Deploy',
+    uptimeSla: '100% Offline',
+    modules: [
+      'Executive Pharmacy & Lab Overview Dashboard',
+      'Pharmacy POS with Barcode Camera & Generic Search',
+      'Drug Inventory, Batch Numbers & Expiry Alerts',
+      'Medical Laboratory Orders, Results & Official Reports',
+      'Patient Records, Suppliers & Purchase Orders',
+      'Unified Pharmacy & Lab Invoices + Debt Settlement',
+      'Separated Pharmacy vs. Lab Accounting & P&L',
+      'Medical Licensing, Lab Headers, PIN & Offline Backup',
+    ],
+    architectureNote:
+      '100% Offline local laptop database · Instant Kurdish / Arabic / English (RTL & LTR) · Barcode scanner & camera support · Printable official lab reports, thermal receipts & CSV exports · PIN-protected data & local backup',
+    accentGradient: 'from-[#101216] to-[#4A2E1B]',
+    highlights: [
+      { label: 'Dual Suite', value: 'Pharmacy POS + Lab System' },
+      { label: 'Drug Control', value: 'Batches, Shelves & Expiry' },
+      { label: 'Lab Reports', value: 'Official Printable Results' },
+      { label: 'Languages', value: 'Kurdish · Arabic · EN' },
+    ],
+    screenshots: [
+      {
+        id: 'dashboard',
+        src: '/assets/systems/pharmacy/01-dashboard.webp',
+        title: 'Executive Pharmacy & Lab Overview',
+        caption:
+          'Live IQD totals for combined revenue, net profit, pharmacy sales vs. lab test revenue, 7-day comparison chart, pending lab results queue, recent invoices, and low-stock / near-expiry restock alerts.',
+      },
+      {
+        id: 'pos',
+        src: '/assets/systems/pharmacy/02-pos.webp',
+        title: 'Pharmacy POS & Barcode Camera Cashier',
+        caption:
+          'Fast drug dispensing with barcode scanner & built-in barcode camera, scan sound feedback, search by trade or scientific name, shelf codes, expiry warnings, patient selection, and Cash / Card / Credit checkout.',
+      },
+      {
+        id: 'inventory',
+        src: '/assets/systems/pharmacy/03-inventory.webp',
+        title: 'Drug Inventory, Batches & Expiry Control',
+        caption:
+          'Track total purchase cost, retail stock value, expected profit, batch numbers, manufacturer & shelf codes, automated low-stock & near-expiry warnings, per-drug barcode printing, and CSV export.',
+      },
+      {
+        id: 'laboratory',
+        src: '/assets/systems/pharmacy/04-laboratory.webp',
+        title: 'Medical Laboratory & Official Test Reports',
+        caption:
+          'Manage lab test orders (FBS, HbA1c, TSH, VitD3, CBC, Lipid & more) with referring doctor, sample type (EDTA Blood, Fasting Serum), test catalog pricing, result entry, and one-click printable Official Lab Reports.',
+      },
+      {
+        id: 'invoices',
+        src: '/assets/systems/pharmacy/05-invoices.webp',
+        title: 'Unified Pharmacy & Lab Invoices Ledger',
+        caption:
+          'Search and filter all Pharmacy (PH) and Laboratory (LB) receipts by type and payment status (Paid, Partial / Credit), settle patient debts in one click, reprint receipts or lab reports, and export CSV.',
+      },
+      {
+        id: 'accounting',
+        src: '/assets/systems/pharmacy/06-accounting.webp',
+        title: 'Pharmacy & Lab Accounting & P&L',
+        caption:
+          'Clear financial breakdown separating pharmacy sales and laboratory test income alongside drug COGS, lab kit & utility expenses, supplier payables, patient receivables, profit margin %, and printable reports.',
+      },
+      {
+        id: 'settings',
+        src: '/assets/systems/pharmacy/07-settings.webp',
+        title: 'Offline Settings, Licensing & Lab Headers',
+        caption:
+          'Switch Kurdish / Arabic / English instantly, upload custom pharmacy/lab logo for receipts & lab reports, configure health license ID, pharmacist & lab director names, expiry alert window, PIN security, and offline backup.',
+      },
+    ],
   },
   {
-    id: 'kali-flow-automation',
+    id: 'fashion-mba-pos',
     code: 'KS-04',
-    name: 'Kali Flow Automation',
-    category: 'cloud',
-    categoryLabel: 'Cloud & AI',
-    tagline: 'Connect CRM, invoicing, WhatsApp & AI document routing',
+    name: 'Fashion & Boutique POS (MBA Fashion)',
+    category: 'commerce',
+    categoryLabel: 'Fashion, Apparel & Boutiques',
+    tagline:
+      'Complete offline clothing store & boutique management system with size/color variants, returns & exchanges, 14 analytics reports & local tablet sync',
     description:
-      'Eliminate repetitive manual entry across departments. Automatically parses invoices, triggers approvals, updates ERP records, and notifies clients in real time.',
-    deploymentTime: '2–4 weeks',
-    uptimeSla: '99.95%',
-    modules: ['Visual Workflow Runner', 'Document OCR', 'Webhook Connectors', 'Approval Chains', 'Audit Replay'],
-    architectureNote: 'Distributed worker queues · Redis Streams · Isolated webhook sandbox',
-    accentGradient: 'from-[#201008] to-[#754426]',
-  },
-  {
-    id: 'kali-medclinic-os',
-    code: 'KS-05',
-    name: 'Kali MedClinic OS',
-    category: 'sector',
-    categoryLabel: 'Healthcare & Edu',
-    tagline: 'Clinic scheduling, electronic medical records & lab sync',
-    description:
-      'Designed with physicians to streamline reception queues, doctor consultation notes, diagnostic imaging links, and insurance billing across multi-specialty medical centers.',
-    deploymentTime: '3–5 weeks',
-    uptimeSla: '99.97%',
-    modules: ['Patient EMR', 'Queue Management', 'Lab & Radiology Sync', 'Digital Rx', 'Insurance Billing'],
-    architectureNote: 'End-to-end field encryption · Granular HIPAA-inspired RBAC · Local backup node',
-    accentGradient: 'from-[#190C06] to-[#61361C]',
-  },
-  {
-    id: 'kali-eduportal',
-    code: 'KS-06',
-    name: 'Kali EduPortal LMS',
-    category: 'sector',
-    categoryLabel: 'Healthcare & Edu',
-    tagline: 'University & academy portal for attendance, exams & finance',
-    description:
-      'Unifies faculty, students, and administration in a clean multilingual campus platform supporting course materials, digital grading, tuition ledgers, and parent notifications.',
-    deploymentTime: '3–4 weeks',
-    uptimeSla: '99.96%',
-    modules: ['Student Portal', 'Exam & Gradebook', 'Tuition Ledger', 'Attendance QR', 'Parent Mobile App'],
-    architectureNote: 'Multi-campus tenancy · RTL/LTR native interface · High-concurrency exam engine',
-    accentGradient: 'from-[#241108] to-[#7A482A]',
+      'Crafted specifically for fashion boutiques, apparel showrooms, and wholesale-retail clothing stores. Runs 100% offline with local network & tablet support, instant Kurdish, Arabic & English switching, visual garment POS, size & color SKU tracking, dedicated Returns & Size Exchanges, 14 printable/Excel business reports, and full staff activity auditing.',
+    deploymentTime: 'Ready to Deploy',
+    uptimeSla: '100% Offline',
+    modules: [
+      'Executive Boutique Dashboard & Sales Charts',
+      'Visual Fashion POS (Retail · Wholesale · Held Sales)',
+      'Dedicated Returns & Size / Color Exchanges',
+      'Trilingual Apparel Categories & Size/Color SKUs',
+      'Stock Valuation, Barcode Control & Movements Log',
+      'Store Expenses, Suppliers, Customers & Debts',
+      '14-Report Analytics Center (PDF · Excel · CSV)',
+      'Local Tablet Network, Activity Audit & Offline Backup',
+    ],
+    architectureNote:
+      '100% Offline desktop engine with local LAN & tablet sync · Instant Kurdish / Arabic / English · Size & color variant barcode engine · 14 exportable reports (PDF, Excel, CSV) · Staff audit log & encrypted local backup',
+    accentGradient: 'from-[#16120B] to-[#6E5020]',
+    highlights: [
+      { label: 'Apparel Variants', value: 'Size & Color Barcodes' },
+      { label: 'Returns Engine', value: 'Refunds & Size Exchanges' },
+      { label: 'Analytics Center', value: '14 Reports · PDF & Excel' },
+      { label: 'Connectivity', value: '100% Offline + Tablet LAN' },
+    ],
+    screenshots: [
+      {
+        id: 'dashboard',
+        src: '/assets/systems/fashion/01-dashboard.webp',
+        title: 'Executive Boutique Dashboard',
+        caption:
+          'Live IQD totals for daily sales, gross & net profit, stock units, customer debts, daily/weekly/monthly sales curve, quick actions, low-stock alerts, top-selling garments, and staff activity log.',
+      },
+      {
+        id: 'pos',
+        src: '/assets/systems/fashion/02-pos.webp',
+        title: 'Fashion POS & Retail / Wholesale Cashier',
+        caption:
+          'Visual garment cards with photos, size variants, instant Retail vs. Wholesale pricing toggle, held sales queue, sales history, barcode scanning, customer selection, IQD discounts, and fast checkout.',
+      },
+      {
+        id: 'returns',
+        src: '/assets/systems/fashion/03-returns.webp',
+        title: 'Returns & Size / Color Exchanges',
+        caption:
+          'Look up any original invoice by number or customer name to process refunds or size/color exchanges, verify returned garment condition for automatic restocking, and print official return receipts.',
+      },
+      {
+        id: 'categories',
+        src: '/assets/systems/fashion/04-categories.webp',
+        title: 'Trilingual Clothing Categories',
+        caption:
+          'Organize store collections simultaneously in Sorani Kurdish, Arabic & English (Suits & Blazers, Shirts & Blouses, Evening Dresses, Trousers & Denim, Outerwear, Children Wear, Footwear & Accessories).',
+      },
+      {
+        id: 'inventory',
+        src: '/assets/systems/fashion/05-inventory.webp',
+        title: 'Size & Color Stock Control',
+        caption:
+          'Monitor stock units, purchase cost valuation vs. selling value, per-size & color barcodes (e.g. M · Black), low-stock/out-of-stock filters, stock movement history, and printable inventory sheets.',
+      },
+      {
+        id: 'expenses',
+        src: '/assets/systems/fashion/06-expenses.webp',
+        title: 'Store Expenses Management',
+        caption:
+          'Track daily, weekly, and monthly store expenses categorized across Rent, Electricity, Internet, Staff Salaries, Logistics, Maintenance, and Marketing with printable expense statements.',
+      },
+      {
+        id: 'reports',
+        src: '/assets/systems/fashion/07-reports.webp',
+        title: '14-Report Analytics & Export Center',
+        caption:
+          'Comprehensive business intelligence covering Daily/Weekly/Monthly/Yearly Sales, Best & Slow Sellers, Stock Valuation, Purchases, Debts, Suppliers, Expenses, P&L, Staff & Returns with Print/PDF, Excel & CSV.',
+      },
+      {
+        id: 'settings',
+        src: '/assets/systems/fashion/08-settings.webp',
+        title: 'Branding, Tablet Network & Offline Backup',
+        caption:
+          'Customize shop logo and info on receipts and reports, configure language, IQD currency, tax & max discount rules, receipt layout, local tablet networking, built-in guide, and offline database backups.',
+      },
+    ],
   },
 ];
 

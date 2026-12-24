@@ -212,7 +212,37 @@ test('localized content returns complete translated entries for KU and AR', () =
   assert.notEqual(kuProjects[0].summary, getLocalizedProjects('en')[0].summary);
   assert.notEqual(arProjects[0].summary, getLocalizedProjects('en')[0].summary);
 
-  assert.equal(getLocalizedSystems('ku').length, 6);
+  const enSystems = getLocalizedSystems('en');
+  const kuSystems = getLocalizedSystems('ku');
+  const arSystems = getLocalizedSystems('ar');
+  assert.ok(kuSystems.length >= 4);
+  assert.equal(kuSystems[0].id, 'supermarket-mba-pos');
+  assert.equal(kuSystems[1].id, 'restaurants-mba-pos');
+  assert.equal(kuSystems[2].id, 'pharmacy-lab-mba');
+  assert.equal(kuSystems[3].id, 'fashion-mba-pos');
+  assert.equal(kuSystems[0].screenshots?.length, 8);
+  assert.equal(kuSystems[1].screenshots?.length, 8);
+  assert.equal(kuSystems[2].screenshots?.length, 7);
+  assert.equal(kuSystems[3].screenshots?.length, 8);
+  assert.equal(filterSystems(enSystems, 'commerce').length, 2);
+  assert.equal(filterSystems(enSystems, 'hospitality')[0]?.id, 'restaurants-mba-pos');
+  assert.equal(filterSystems(enSystems, 'sector')[0]?.id, 'pharmacy-lab-mba');
+  assert.notEqual(kuSystems[0].description, enSystems[0].description);
+  assert.notEqual(arSystems[0].description, enSystems[0].description);
+  assert.notEqual(kuSystems[1].description, enSystems[1].description);
+  assert.notEqual(arSystems[1].description, enSystems[1].description);
+  assert.notEqual(kuSystems[2].description, enSystems[2].description);
+  assert.notEqual(arSystems[2].description, enSystems[2].description);
+  assert.notEqual(kuSystems[3].description, enSystems[3].description);
+  assert.notEqual(arSystems[3].description, enSystems[3].description);
+  assert.notEqual(
+    kuSystems[3].screenshots?.[0].title,
+    enSystems[3].screenshots?.[0].title
+  );
+  assert.notEqual(
+    arSystems[3].screenshots?.[0].title,
+    enSystems[3].screenshots?.[0].title
+  );
   assert.equal(getLocalizedServices('ar').length, 6);
   assert.equal(getLocalizedAwards('ku').length, 6);
 });

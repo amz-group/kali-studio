@@ -58,6 +58,7 @@ export interface StudioCopy {
     categoryLabels: {
       enterprise: string;
       commerce: string;
+      hospitality: string;
       cloud: string;
       sector: string;
     };
@@ -68,6 +69,13 @@ export interface StudioCopy {
     modulesLabel: string;
     architectureLabel: string;
     requestDemo: string;
+    screensLabel: string;
+    openGallery: string;
+    prevScreen: string;
+    nextScreen: string;
+    highlightsLabel: string;
+    closeGallery: string;
+    screenPreviewHint: string;
   };
   services: {
     headingStart: string;
@@ -272,8 +280,9 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       categoryLabels: {
         enterprise: 'Enterprise',
         commerce: 'Commerce',
+        hospitality: 'Hospitality & F&B',
         cloud: 'Cloud & AI',
-        sector: 'Healthcare & Edu',
+        sector: 'Healthcare & Medical',
       },
       specsBtn: 'Specs',
       demoPrefix: 'System Demo',
@@ -282,6 +291,13 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       modulesLabel: 'Included Modules',
       architectureLabel: 'Architecture',
       requestDemo: 'Request System Demo',
+      screensLabel: 'Screens',
+      openGallery: 'View All Screens',
+      prevScreen: 'Previous screen',
+      nextScreen: 'Next screen',
+      highlightsLabel: 'System Highlights',
+      closeGallery: 'Close',
+      screenPreviewHint: 'Click screen to expand full view',
     },
     services: {
       headingStart: 'What We',
@@ -518,8 +534,9 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       categoryLabels: {
         enterprise: 'دامەزراوەیی',
         commerce: 'بازرگانی',
+        hospitality: 'چێشتخانە و میوانداری',
         cloud: 'کڵاود و AI',
-        sector: 'تەندروستی و فێرکاری',
+        sector: 'تەندروستی و پزیشکی',
       },
       specsBtn: 'تایبەتمەندی',
       demoPrefix: 'دیمۆی سیستەم',
@@ -528,6 +545,13 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       modulesLabel: 'بەشە سەرەکییەکان',
       architectureLabel: 'ژێرخان',
       requestDemo: 'داواکردنی دیمۆی سیستەم',
+      screensLabel: 'شاشە',
+      openGallery: 'بینینی هەموو شاشەکان',
+      prevScreen: 'شاشەی پێشوو',
+      nextScreen: 'شاشەی دواتر',
+      highlightsLabel: 'تایبەتمەندییە سەرەکییەکان',
+      closeGallery: 'داخستن',
+      screenPreviewHint: 'کرتە لە وێنەکە بکە بۆ گەورەکردن',
     },
     services: {
       headingStart: 'چی',
@@ -764,8 +788,9 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       categoryLabels: {
         enterprise: 'المؤسسات',
         commerce: 'التجارة',
+        hospitality: 'المطاعم والضيافة',
         cloud: 'السحابة و AI',
-        sector: 'الصحة والتعليم',
+        sector: 'الصحة والطب',
       },
       specsBtn: 'المواصفات',
       demoPrefix: 'عرض النظام',
@@ -774,6 +799,13 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       modulesLabel: 'الوحدات المضمنة',
       architectureLabel: 'البنية التقنية',
       requestDemo: 'اطلب عرضاً للنظام',
+      screensLabel: 'شاشات',
+      openGallery: 'استعراض جميع الشاشات',
+      prevScreen: 'الشاشة السابقة',
+      nextScreen: 'الشاشة التالية',
+      highlightsLabel: 'أبرز المزايا',
+      closeGallery: 'إغلاق',
+      screenPreviewHint: 'اضغط على الشاشة للتكبير الكامل',
     },
     services: {
       headingStart: 'ما الذي',

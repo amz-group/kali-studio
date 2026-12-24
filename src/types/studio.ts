@@ -17,7 +17,13 @@ export type ProjectCategory =
   | 'mobile'
   | 'ai';
 
-export type SystemCategory = 'all' | 'enterprise' | 'commerce' | 'cloud' | 'sector';
+export type SystemCategory =
+  | 'all'
+  | 'enterprise'
+  | 'commerce'
+  | 'hospitality'
+  | 'cloud'
+  | 'sector';
 
 export interface ProjectItem {
   id: string;
@@ -38,6 +44,13 @@ export interface ProjectItem {
   featured: boolean;
 }
 
+export interface SystemScreenshot {
+  id: string;
+  src: string;
+  title: string;
+  caption: string;
+}
+
 export interface SystemItem {
   id: string;
   code: string;
@@ -51,6 +64,8 @@ export interface SystemItem {
   modules: string[];
   architectureNote: string;
   accentGradient: string;
+  highlights?: Array<{ label: string; value: string }>;
+  screenshots?: SystemScreenshot[];
 }
 
 export interface ServiceItem {
