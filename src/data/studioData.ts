@@ -6,6 +6,10 @@ export const KALI_MASCOT_3D_SRC = '/assets/opt/kali-mascot-cutout.webp';
 export const MOHAMMED_PHOTO_SRC = '/assets/opt/mohammed.webp';
 export const ANAS_PHOTO_SRC = '/assets/opt/anas.webp';
 
+export const STUDIO_PHONE_DISPLAY = '0751 532 9774';
+export const STUDIO_PHONE_INTL = '9647515329774';
+export const STUDIO_PHONE_TEL = 'tel:+9647515329774';
+
 export interface SocialAppItem {
   id: 'whatsapp' | 'telegram' | 'instagram' | 'tiktok' | 'linkedin' | 'github';
   name: string;
@@ -17,8 +21,8 @@ export const SOCIAL_MEDIA_APPS: SocialAppItem[] = [
   {
     id: 'whatsapp',
     name: 'WhatsApp',
-    handle: '+964 750 412 8890',
-    href: 'https://wa.me/9647504128890',
+    handle: STUDIO_PHONE_DISPLAY,
+    href: `https://wa.me/${STUDIO_PHONE_INTL}`,
   },
   {
     id: 'telegram',

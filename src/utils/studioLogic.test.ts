@@ -263,9 +263,9 @@ test('getPageFromPath and getPathFromPage map SPA routes cleanly for Vercel rewr
 });
 
 test('buildWhatsAppInquiryUrl and buildMailtoInquiryUrl encode topics cleanly and exclude Facebook from social cards', () => {
-  assert.equal(buildWhatsAppInquiryUrl('+964 750 412 8890'), 'https://wa.me/9647504128890');
-  const waWithTopic = buildWhatsAppInquiryUrl('9647504128890', 'System Demo: Kali Core ERP');
-  assert.ok(waWithTopic.startsWith('https://wa.me/9647504128890?text='));
+  assert.equal(buildWhatsAppInquiryUrl('+964 751 532 9774'), 'https://wa.me/9647515329774');
+  const waWithTopic = buildWhatsAppInquiryUrl('9647515329774', 'System Demo: Kali Core ERP');
+  assert.ok(waWithTopic.startsWith('https://wa.me/9647515329774?text='));
   assert.ok(decodeURIComponent(waWithTopic).includes('System Demo: Kali Core ERP'));
 
   assert.equal(buildMailtoInquiryUrl('hello@kalistudio.tech'), 'mailto:hello@kalistudio.tech');
@@ -274,6 +274,9 @@ test('buildWhatsAppInquiryUrl and buildMailtoInquiryUrl encode topics cleanly an
   assert.ok(decodeURIComponent(mailWithTopic).includes('Custom Software'));
 
   assert.equal(SOCIAL_MEDIA_APPS.length, 6);
+  const waApp = SOCIAL_MEDIA_APPS.find((item) => item.id === 'whatsapp');
+  assert.equal(waApp?.handle, '0751 532 9774');
+  assert.equal(waApp?.href, 'https://wa.me/9647515329774');
   assert.equal(
     SOCIAL_MEDIA_APPS.some((item) => (item.id as string) === 'facebook'),
     false

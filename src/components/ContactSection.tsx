@@ -12,7 +12,13 @@ import {
 } from 'lucide-react';
 import type { Lang } from '../types/studio';
 import type { StudioCopy } from '../data/translations';
-import { SOCIAL_MEDIA_APPS, type SocialAppItem } from '../data/studioData';
+import {
+  SOCIAL_MEDIA_APPS,
+  STUDIO_PHONE_DISPLAY,
+  STUDIO_PHONE_INTL,
+  STUDIO_PHONE_TEL,
+  type SocialAppItem,
+} from '../data/studioData';
 import { buildMailtoInquiryUrl, buildWhatsAppInquiryUrl } from '../utils/studioLogic';
 import { Reveal } from './MotionPrimitives';
 
@@ -98,7 +104,7 @@ export function ContactSection({
   onClearTopic,
 }: ContactSectionProps) {
   const activeTopic = prefilledTopic?.trim() || '';
-  const whatsappHref = buildWhatsAppInquiryUrl('9647504128890', activeTopic);
+  const whatsappHref = buildWhatsAppInquiryUrl(STUDIO_PHONE_INTL, activeTopic);
   const mailtoHref = buildMailtoInquiryUrl('hello@kalistudio.tech', activeTopic);
 
   return (
@@ -255,7 +261,7 @@ export function ContactSection({
                 </a>
 
                 <a
-                  href="tel:+9647504128890"
+                  href={STUDIO_PHONE_TEL}
                   className="group espresso-card-interactive flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] dark:bg-[#140F0C] border border-[#3D2414]/10 dark:border-[#B37E56]/14 hover:border-[#8C5633]/60"
                 >
                   <span className="w-10 h-10 rounded-xl espresso-btn-gradient text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
@@ -269,7 +275,7 @@ export function ContactSection({
                       dir="ltr"
                       className="w-fit text-sm font-bold font-mono text-[#1E130C] dark:text-[#FBF4EC]"
                     >
-                      +964 750 412 8890
+                      {STUDIO_PHONE_DISPLAY}
                     </div>
                   </div>
                 </a>

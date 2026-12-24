@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Headphones, Phone, X } from 'lucide-react';
 import type { PageId } from '../types/studio';
 import type { StudioCopy } from '../data/translations';
+import { STUDIO_PHONE_INTL, STUDIO_PHONE_TEL } from '../data/studioData';
 
 interface FloatingContactProps {
   copy: StudioCopy;
@@ -21,7 +22,7 @@ const FLOATING_SOCIAL_ORBS: FloatingOrbItem[] = [
   {
     id: 'whatsapp',
     name: 'WhatsApp',
-    href: 'https://wa.me/9647504128890',
+    href: `https://wa.me/${STUDIO_PHONE_INTL}`,
     circleClass:
       'bg-[#22C55E] hover:bg-[#1EB154] text-white shadow-[0_8px_26px_rgba(34,197,94,0.45)]',
     external: true,
@@ -53,7 +54,7 @@ const FLOATING_SOCIAL_ORBS: FloatingOrbItem[] = [
   {
     id: 'call',
     name: 'Call',
-    href: 'tel:+9647504128890',
+    href: STUDIO_PHONE_TEL,
     circleClass:
       'bg-gradient-to-br from-[#844F2E] to-[#462411] hover:from-[#965B37] hover:to-[#562D16] text-white shadow-[0_8px_26px_rgba(132,79,46,0.52)]',
     external: false,

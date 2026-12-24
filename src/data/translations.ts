@@ -76,6 +76,8 @@ export interface StudioCopy {
     highlightsLabel: string;
     closeGallery: string;
     screenPreviewHint: string;
+    viewDetails: string;
+    demoShort: string;
   };
   services: {
     headingStart: string;
@@ -298,6 +300,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       highlightsLabel: 'System Highlights',
       closeGallery: 'Close',
       screenPreviewHint: 'Click screen to expand full view',
+      viewDetails: 'Details & Screens',
+      demoShort: 'Demo',
     },
     services: {
       headingStart: 'What We',
@@ -552,6 +556,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       highlightsLabel: 'تایبەتمەندییە سەرەکییەکان',
       closeGallery: 'داخستن',
       screenPreviewHint: 'کرتە لە وێنەکە بکە بۆ گەورەکردن',
+      viewDetails: 'وردەکاری و شاشەکان',
+      demoShort: 'دیمۆ',
     },
     services: {
       headingStart: 'چی',
@@ -806,6 +812,8 @@ export const TRANSLATIONS: Record<Lang, StudioCopy> = {
       highlightsLabel: 'أبرز المزايا',
       closeGallery: 'إغلاق',
       screenPreviewHint: 'اضغط على الشاشة للتكبير الكامل',
+      viewDetails: 'التفاصيل والشاشات',
+      demoShort: 'عرض',
     },
     services: {
       headingStart: 'ما الذي',
