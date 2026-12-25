@@ -11,7 +11,7 @@ export const STUDIO_PHONE_INTL = '9647515329774';
 export const STUDIO_PHONE_TEL = 'tel:+9647515329774';
 
 export interface SocialAppItem {
-  id: 'whatsapp' | 'instagram' | 'tiktok' | 'linkedin' | 'github';
+  id: 'whatsapp' | 'instagram' | 'tiktok';
   name: string;
   handle: string;
   href: string;
@@ -35,18 +35,6 @@ export const SOCIAL_MEDIA_APPS: SocialAppItem[] = [
     name: 'TikTok',
     handle: '@kalistudio',
     href: 'https://tiktok.com/@kalistudio',
-  },
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    handle: 'Kali Studio',
-    href: 'https://linkedin.com/company/kalistudio',
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    handle: 'github.com/krdgroup',
-    href: 'https://github.com/krdgroup',
   },
 ];
 

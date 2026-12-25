@@ -273,15 +273,13 @@ test('buildWhatsAppInquiryUrl and buildMailtoInquiryUrl encode topics cleanly an
   assert.ok(mailWithTopic.startsWith('mailto:hello@kalistudio.tech?subject='));
   assert.ok(decodeURIComponent(mailWithTopic).includes('Custom Software'));
 
-  assert.equal(SOCIAL_MEDIA_APPS.length, 5);
+  assert.equal(SOCIAL_MEDIA_APPS.length, 3);
   const waApp = SOCIAL_MEDIA_APPS.find((item) => item.id === 'whatsapp');
   assert.equal(waApp?.handle, '0751 532 9774');
   assert.equal(waApp?.href, 'https://wa.me/9647515329774');
-  assert.equal(
-    SOCIAL_MEDIA_APPS.some(
-      (item) => (item.id as string) === 'facebook' || (item.id as string) === 'telegram'
-    ),
-    false
+  assert.deepEqual(
+    SOCIAL_MEDIA_APPS.map((item) => item.id),
+    ['whatsapp', 'instagram', 'tiktok']
   );
 });
 

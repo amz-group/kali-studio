@@ -1,10 +1,6 @@
 import {
   ArrowUpRight,
-  Clock,
-  Github,
-  Linkedin,
   Mail,
-  MapPin,
   MessageCircle,
   Sparkles,
   X,
@@ -45,16 +41,6 @@ const SOCIAL_CARD_STYLES: Record<
       'bg-[#14100E] text-white border border-[#C4936E]/40 shadow-[0_10px_24px_rgba(20,16,14,0.38)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.68)]',
     hoverBorderClass: 'hover:border-[#8C5633]/70 dark:hover:border-[#C4936E]/55',
   },
-  linkedin: {
-    badgeClass:
-      'bg-[#0A66C2] text-white shadow-[0_10px_24px_rgba(10,102,194,0.35)]',
-    hoverBorderClass: 'hover:border-[#0A66C2]/60 dark:hover:border-[#0A66C2]/55',
-  },
-  github: {
-    badgeClass:
-      'bg-gradient-to-br from-[#3A2214] to-[#170C07] text-[#FAF0E6] border border-[#C4936E]/35 shadow-[0_10px_24px_rgba(58,34,20,0.36)]',
-    hoverBorderClass: 'hover:border-[#8C5633]/70 dark:hover:border-[#C4936E]/55',
-  },
 };
 
 function SocialPlatformIcon({ id }: { id: SocialAppItem['id'] }) {
@@ -77,10 +63,6 @@ function SocialPlatformIcon({ id }: { id: SocialAppItem['id'] }) {
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
         </svg>
       );
-    case 'linkedin':
-      return <Linkedin className="w-5 h-5" aria-hidden="true" />;
-    case 'github':
-      return <Github className="w-5 h-5" aria-hidden="true" />;
   }
 }
 
@@ -156,9 +138,9 @@ export function ContactSection({
           </Reveal>
         )}
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Dedicated Social Media Cards Grid */}
-          <Reveal className="lg:col-span-7">
+        <div className="mt-14 max-w-4xl mx-auto">
+          {/* Dedicated Social Media Cards Grid */}
+          <Reveal>
             <div className="rounded-3xl bg-white dark:bg-[#0E0A08] border border-[#3D2414]/12 dark:border-[#B37E56]/16 p-6 sm:p-8 shadow-[0_14px_40px_rgba(32,18,10,0.07)] dark:shadow-[0_18px_46px_rgba(0,0,0,0.72)]">
               <div className="mb-6">
                 <h2 className="text-2xl font-extrabold text-[#1E130C] dark:text-[#FBF4EC] tracking-tight">
@@ -169,7 +151,7 @@ export function ContactSection({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {SOCIAL_MEDIA_APPS.map((app) => {
                   const style = SOCIAL_CARD_STYLES[app.id];
                   const href = app.id === 'whatsapp' && activeTopic ? whatsappHref : app.href;
@@ -214,65 +196,6 @@ export function ContactSection({
                     </a>
                   );
                 })}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Right: Direct Studio Channels */}
-          <Reveal staggerIndex={1} className="lg:col-span-5 space-y-5">
-            <div className="rounded-3xl bg-white dark:bg-[#0E0A08] border border-[#3D2414]/12 dark:border-[#B37E56]/16 p-6 sm:p-7 space-y-6 shadow-[0_14px_40px_rgba(32,18,10,0.07)] dark:shadow-none">
-              <h2 className="text-xl font-bold text-[#1E130C] dark:text-[#FBF4EC]">
-                {copy.contact.directTitle}
-              </h2>
-
-              <div className="space-y-4">
-                <a
-                  href={mailtoHref}
-                  className="group espresso-card-interactive flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] dark:bg-[#140F0C] border border-[#3D2414]/10 dark:border-[#B37E56]/14 hover:border-[#8C5633]/60"
-                >
-                  <span className="w-10 h-10 rounded-xl espresso-btn-gradient text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-                    <Mail className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-xs text-[#7A6050] dark:text-[#968375]">
-                      {copy.contact.emailCardLabel}
-                    </div>
-                    <div
-                      dir="ltr"
-                      className="w-fit max-w-full text-sm font-bold text-[#1E130C] dark:text-[#FBF4EC] truncate"
-                    >
-                      hello@kalistudio.tech
-                    </div>
-                  </div>
-                </a>
-
-                <div className="espresso-card-interactive flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] dark:bg-[#140F0C] border border-[#3D2414]/10 dark:border-[#B37E56]/14">
-                  <span className="w-10 h-10 rounded-xl bg-[#754426]/14 dark:bg-[#754426]/18 text-[#6B3B1E] dark:text-[#C4936E] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <div className="text-xs text-[#7A6050] dark:text-[#968375]">
-                      {copy.contact.hubCardLabel}
-                    </div>
-                    <div className="text-sm font-semibold text-[#1E130C] dark:text-[#FBF4EC]">
-                      {copy.contact.studioLocation}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="espresso-card-interactive flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] dark:bg-[#140F0C] border border-[#3D2414]/10 dark:border-[#B37E56]/14">
-                  <span className="w-10 h-10 rounded-xl bg-[#754426]/14 dark:bg-[#754426]/18 text-[#6B3B1E] dark:text-[#C4936E] flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <div className="text-xs text-[#7A6050] dark:text-[#968375]">
-                      {copy.contact.hoursCardLabel}
-                    </div>
-                    <div className="text-sm font-semibold text-[#1E130C] dark:text-[#FBF4EC]">
-                      {copy.contact.workingHours}
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </Reveal>
